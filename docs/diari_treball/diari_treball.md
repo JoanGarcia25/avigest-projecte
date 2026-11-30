@@ -230,13 +230,13 @@
 
 ---
 
-## Planificació de Properes Sessions (Camí cap al 4 de Desembre)
+## Planificació Global del Curs i Calendari Lectiu (Institut Mollerussa 2026-2027)
 
-D'acord amb el ritme lectiu de 6 hores setmanals, el pla de treball per a les properes sessions de dilluns fins a la data límit oficial de lliurament (4 de desembre) és el següent:
+D'acord amb el calendari escolar oficial de l'Institut Mollerussa i la càrrega lectiva de 6 hores setmanals dels dilluns a l'aula, la planificació integral del curs fins al lliurament final del 30 d'abril i les defenses de maig queda establerta així:
 
 ```mermaid
 gantt
-    title Pla de treball Fase de Disseny (E2 i E3)
+    title Pla de Treball Global AviGest (Curs 2026-2027 - Institut Mollerussa)
     dateFormat  YYYY-MM-DD
     axisFormat  %d/%m
     section Sessions Realitzades
@@ -255,7 +255,7 @@ gantt
     Lliurament oficial E2 i E3 :milestone, 2026-12-04, 0d
 ```
 
-### Detall de les properes sessions lectives:
+### Detall de les properes fites i sessions lectives:
 
 1. **Sessió 11 (Dilluns, 30 de novembre — Darrera sessió presencial a l'aula abans del lliurament):**
    - **Treball conjunt (Revisió creuada formal):** Revisió creuada final d'estil, ortografia i coherència tècnica (en Joan audita les seccions de BD, triggers, IoT i scripts; la Mariam audita xarxa, seguretat OPNsense, LDAP i backups/PRD).

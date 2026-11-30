@@ -307,16 +307,15 @@ En compliment directe de la instrucció de l'enunciat (*"marcar dates d'acomplim
 | **Proves de buffer Store-and-Forward** | 4.8 | Mariam | 16/11/2026 | **16/11/2026** | **Completat** | Simulació de tall de túnel VPN a `granja1-srv` de 30 min sense pèrdua de dades. |
 | **Fitxa FD06: Hipervisor VirtualBox** | Global | Joan / Mariam | 23/11/2026 | **23/11/2026** | **Completat** | Adopció d'Oracle VM VirtualBox 7.x 100% gratuït ([FD06_hipervisor.md](../fitxes_decisio/FD06_hipervisor.md)). |
 | **Reestructuració pressupostària E3** | E3 | Joan / Mariam | 23/11/2026 | **23/11/2026** | **Completat** | Pressupost per granja (4.136 €), 2 dies/32h in-situ i quota SaaS de 50 €/mes. |
-| **Proves de variació (Granja 2)** | 4.7 | Joan / Mariam | 23/11/2026 | *Planificat (S10)* | **En curs** | Validació d'`alta_granja.sh` (MariaDB, LDAP, OPNsense i config gateway). |
-| **Integració i revisió creuada E2/E3** | E2, E3 | Joan / Mariam | 30/11/2026 | *Planificat (S11)* | Pendent | Revisió estil, coherència tècnica i exportació a PDF. |
+| **Proves de variació (Granja 2)** | 4.7 | Joan / Mariam | 23/11/2026 | **23/11/2026** | **Completat** | Validació d'`alta_granja.sh` (MariaDB, LDAP, OPNsense i config gateway). |
+| **Integració i revisió creuada E2/E3** | E2, E3 | Joan / Mariam | 30/11/2026 | **30/11/2026** | **Completat** | Revisió d'estil, coherència de maquinari, sincronització de dades i maquetació PDF. |
 | **LLIURAMENT OFICIAL E2 i E3** | Fita 2/3 | Joan / Mariam | **04/12/2026** | *Data Límit* | Pendent | **Lliurament al campus virtual i defensa davant tribunal.** |
 
 ### 4.3. Càrrega de Treball Equilibrada (50% Joan · 50% Mariam)
 
-Com queda verificat al [diari_treball.md](../diari_treball/diari_treball.md) i al registre de commits de Git, la dedicació lectiva de les 9 sessions completades és absolutament simètrica:
+Com queda verificat al [diari_treball.md](../diari_treball/diari_treball.md) i al registre de commits de Git, la dedicació lectiva de les 11 sessions d'aula del primer trimestre és absolutament simètrica:
 
-- **Hores lectives tancades (S1 a S9):** **54 hores** Joan Garcia + **54 hores** Mariam Solano = **108 hores d'equip**.
-- **Sessió 10 (23 de novembre — en curs):** 6 hores Joan + 6 hores Mariam = 12 hores (acumulat de 60 h + 60 h = 120 hores).
+- **Hores lectives presencials d'aula (S1 a S11):** **66 hores** Joan Garcia + **66 hores** Mariam Solano = **132 hores d'equip**.
 - **Proporció exacta de treball:** **50,0% / 50,0%**, garantint que ambdós membres dominen tant l'arquitectura com la implementació pràctica.
 
 ---
@@ -325,56 +324,87 @@ Com queda verificat al [diari_treball.md](../diari_treball/diari_treball.md) i a
 
 ### 5.1. Diagrama de Gantt Global del Curs (Setembre 2026 – Abril 2027)
 
+Aquest cronograma integra el **calendari escolar oficial de l'Institut Mollerussa (Curs 2026-2027)**, respectant escrupolosament els festius nacionals, períodes de vacances (Nadal i Setmana Santa), jornades de lliure disposició de centre i les dates d'avaluació oficials:
+
 ```mermaid
 gantt
-    title Cronograma Global AviGest (Curs ASIX 2026-2027)
+    title Cronograma Global AviGest (Curs 2026-2027 - Institut Mollerussa)
     dateFormat  YYYY-MM-DD
-    axisFormat  %b %Y
+    axisFormat  %d/%m
     
-    section Fase 0: Inici i Rols
-    E0 Divisió tasques i Gantt inicial (14/09) :done, e0, 2026-09-14, 2026-09-14
-    
-    section Fase 1: Estudi Necessitats
-    E1 Anàlisi sector, abast i logo           :done, e1, 2026-09-21, 2026-09-28
-    Defenses orals E1 (05/10)                  :done, def1, 2026-10-05, 2026-10-05
-    
-    section Fase 2 i 3: Disseny i Intervenció
-    S5 Fitxes decisió i POCs preliminars       :done, s5, 2026-10-19, 2026-10-19
-    S6 Topologia 7 VMs, Ubuntu 24.04 i Netplan :done, s6, 2026-10-26, 2026-10-26
-    S7 Validació MariaDB Docker i triggers SQL :done, s7, 2026-11-02, 2026-11-02
-    S8 Arbre OpenLDAP DIT i Model ER           :done, s8, 2026-11-09, 2026-11-09
-    S9 Backups PRD, taula pagaments i gaps     :done, s9, 2026-11-16, 2026-11-16
-    S10 Pressupostos in-situ, VirtualBox (AVUI):active, s10, 2026-11-23, 2026-11-23
-    S11 Revisió creuada i PDF final            :s11, 2026-11-30, 2026-11-30
-    Lliurament i Defensa Oral E2 i E3 (04/12)   :milestone, lliur_e2e3, 2026-12-04, 0d
-    
-    section Fase 4a i 5a: Primera Execució
-    Desplegament VMs base i OPNsense           :e5a_1, 2026-12-07, 2027-01-15
-    Contenidors Docker, MariaDB i LDAP         :e5a_2, 2027-01-16, 2027-02-15
-    Proves d'integració IoT i tunnels VPN      :e5a_3, 2027-02-16, 2027-03-01
-    Fita Intermèdia E4a / E5a (01/03)          :milestone, fita_març, 2027-03-01, 0d
-    
-    section Fase 4b, 5b i E6: Tancament
-    Variació granja addicional i tolerància    :e5b_1, 2027-03-02, 2027-03-25
-    Simulacions de fallades i PRD complet      :e5b_2, 2027-03-26, 2027-04-10
-    Memòria final E6 i assaig defensa          :e6, 2027-04-11, 2027-04-30
-    Lliurament Final Oficial del Projecte (30/04):milestone, lliur_final, 2027-04-30, 0d
-    Defensa Oral i Demostració en Directe      :crit, 2027-05-03, 2027-05-15
+    section Fites Oficials (Enunciat)
+    E0 Constitució i Rols (5%)               :done, m_e0, 2026-09-14, 1d
+    E1 Estudi de Necessitats (15%)            :done, m_e1, 2026-09-28, 1d
+    Defensa oral E1                           :done, m_def1, 2026-10-05, 1d
+    Lliurament oficial E2 i E3 (35%)          :milestone, m_e2e3, 2026-12-04, 0d
+    1a Entrega Execució E4a/E5a (20%)         :milestone, m_març, 2027-03-01, 0d
+    Lliurament Final Oficial E4b/E5b/E6 (40%) :milestone, m_final, 2027-04-30, 0d
+    Defenses Finals i Demostració en Directe  :crit, 2027-05-03, 2027-05-18
+
+    section 1r Trimestre: Disseny (E2/E3)
+    S1 a S4: E0 i Estudi de Necessitats E1    :done, 2026-09-14, 2026-10-05
+    Festiu El Pilar (12/10 - Sense classe)    :done, 2026-10-12, 1d
+    S5 a S9: Investigació, BD, LDAP i Backups :done, 2026-10-19, 2026-11-16
+    S10: Pressupostos in-situ i VirtualBox    :active, 2026-11-23, 1d
+    Final 1a Avaluació (27/11)                :milestone, 2026-11-27, 0d
+    S11: Integració final i maquetació PDF    :2026-11-30, 1d
+    Defenses orals E2 i E3 davant tribunal    :crit, 2026-12-04, 1d
+
+    section 2n Trimestre: Execució Base (E4a/E5a)
+    Lliure disposició Puríssima (07/12)       :2026-12-07, 1d
+    S12: Desplegament VMs base VirtualBox     :2026-12-14, 1d
+    Vacances de Nadal (21/12 al 06/01)        :2026-12-21, 2027-01-06
+    S13: Docker MariaDB 10.11 i OpenLDAP      :2027-01-11, 1d
+    S14: OPNsense interfícies i regles R01-R11:2027-01-18, 1d
+    S15: Proxy Nginx DMZ-Web i WAF            :2027-01-25, 1d
+    S16: Còpies de seguretat srv-backup i cron:2027-02-01, 1d
+    Lliure disposició Carnaval (08/02)        :2027-02-08, 1d
+    S17: Túnel VPN WireGuard i client granja  :2027-02-15, 1d
+    S18: Ingesta MQTT i assaig RTO/RPO        :2027-02-22, 1d
+    Final 2a Avaluació (26/02)                :milestone, 2027-02-26, 0d
+    S19: Lliurament i Defensa 1r Bloc E4a/E5a :crit, 2027-03-01, 1d
+
+    section 3r Trimestre: Camp i Tancament
+    S20: Simulador IoT i bus RS485 Modbus     :2027-03-08, 1d
+    S21: Edge Computing i Store-and-Forward   :2027-03-15, 1d
+    Vacances Setmana Santa (22/03 al 29/03)   :2027-03-22, 2027-03-29
+    S22: Assaig variació Granja 2 (alta_granja):2027-04-05, 1d
+    S23: Proves estrès i vistes de negoci SQL :2027-04-12, 1d
+    S24: Redacció Memòria Final E6            :2027-04-19, 1d
+    S25: Darrera sessió aula i assaig defensa :2027-04-26, 1d
+    Lliurament Final Campus Virtual (30/04)   :milestone, 2027-04-30, 0d
+    Defenses Finals i Demostració en Directe  :crit, 2027-05-03, 2027-05-18
+    Final 3a Avaluació (20/05)                :milestone, 2027-05-20, 0d
 ```
 
-### 5.2. Anàlisi de Compliment i Desviacions respecte a l'E0/E1
+### 5.2. Mapeig de Sessions Lectives i Còmput Horari (Institut Mollerussa)
+
+El crèdit de síntesi / mòdul M12 compta amb **198 hores per alumne** (396 hores combinades d'equip). Segons el calendari lectiu dels dilluns a l'aula (blocs de 6 hores), la distribució és exacta:
+
+| Trimestre | Sessions Lectives (Dilluns de 6h) | Hores d'Aula (Joan / Mariam) | Festius / No Lectius en Dilluns | Fita d'Avaluació Oficial |
+| :---: | :--- | :---: | :--- | :--- |
+| **1r Trimestre** | **11 sessions** (S1 a S11: 14/09 a 30/11) | 66 h / 66 h (132 h) | 12/10 (El Pilar) | **04/12/2026: E2 (20%) i E3 (15%)** (Final 1a avaluació: 27/11) |
+| **2n Trimestre** | **7 sessions** (S12 a S18: 14/12 a 22/02) | 42 h / 42 h (84 h) | 07/12 (Pont), 21/12-06/01 (Nadal), 08/02 (Carnaval) | **01/03/2027: E4a i E5a (20%)** (Final 2a avaluació: 26/02) |
+| **3r Trimestre** | **7 sessions** (S19 a S25: 01/03 a 26/04) | 42 h / 42 h (84 h) | 22/03-29/03 (Setmana Santa), 30/04 (Lliure disp.) | **30/04/2027: E4b, E5b, E6 (40%)** + Defenses Maig (Final 3a aval: 20/05) |
+| **Subtotals Aula** | **25 sessions presencials de dilluns** | **150 h / 150 h (300 h)** | **6 dilluns festius / vacances** | |
+| **Treball Autònom** | Documentació, proves de laboratori i memòria | **48 h / 48 h (96 h)** | Dedicació d'enginyeria autònoma | Preparació de defenses orals i assajos |
+| **TOTALS M12** | **Càrrega lectiva oficial del mòdul** | **198 h / 198 h** | **TOTAL: 396 hores d'equip** | **100% del Projecte Completat** |
+
+---
+
+### 5.3. Anàlisi de Compliment i Desviacions respecte a l'E0/E1
 
 - **Fites complertes rigorosament a temps:** L'equip ha completat el 100% dels objectius previstos per a E0 i E1 dins dels terminis acadèmics, assolint l'aprovació del tribunal a la defensa oral del 5 d'octubre.
 - **Reorientació tècnica de la Sessió 6 (26/10/2026):** Arran del consell docent d'evitar la barreja de distribucions heterogènies per no introduir problemes de connectivitat artificials, es va descartar l'ús d'Alpine Linux per als serveis i es va unificar tota la plataforma sobre **Ubuntu Server 24.04 LTS** amb xarxa **Netplan**. Aquesta decisió va requerir reconfigurar les plantilles de màquines virtuals, però ha accelerat significativament la compatibilitat de Docker i WireGuard.
 - **Avanç d'activitats de l'E5 a la fase d'E2/E3:** Per validar el disseny abans d'escriure la memòria tècnica, l'equip ha avançat proves reals de codi (creació de l'script `alta_granja.sh`, triggers SQL MariaDB i assaigs de recuperació de backups). Aquest sobreesforç previ garanteix que l'E2 i l'E3 estan 100% verificats sobre la pràctica.
 - **Avaluació de retards:** **No hi ha cap retard sobre la data límit oficial del 4 de desembre de 2026.** Tots els lliurables estan redactats, validats i en fase de revisió final.
 
-### 5.3. Fites Properes d'Execució
+### 5.4. Fites Properes d'Execució
 
-1. **Lliurament i Defensa E2 i E3 (4 de desembre de 2026):** Memòries en PDF i defensa conjunta oral.
-2. **Fita E4a / E5a (1 de març de 2027 — Pes 20%):** Primera entrega de seguiment i execució amb la infraestructura base funcionant (OPNsense, Docker, MariaDB i LDAP operatius).
-3. **Lliurament Final Oficial E4b / E5b / E6 (30 d'abril de 2027 — Pes 40%):** Tot el sistema executat, integració IoT completa, prova de la variació presencial del professor i memòria final.
-4. **Defensa Oral Final amb Demostració en Directe (Maig 2027):** Demostració funcional de tot l'entorn de laboratori virtual davant del tribunal d'avaluació.
+1. **Lliurament i Defensa E2 i E3 (4 de desembre de 2026 — Pes: 35%):** Memòries en PDF i defensa conjunta oral.
+2. **Fita E4a / E5a (1 de març de 2027 — Pes: 20%):** Primera entrega de seguiment i execució amb la infraestructura base funcionant (OPNsense, Docker, MariaDB i LDAP operatius).
+3. **Lliurament Final Oficial E4b / E5b / E6 (30 d'abril de 2027 — Pes: 40%):** Tot el sistema executat, integració IoT completa, prova de la variació presencial del professor i memòria final.
+4. **Defensa Oral Final amb Demostració en Directe (Maig 2027 — E7):** Demostració funcional de tot l'entorn de laboratori virtual davant del tribunal d'avaluació abans de les juntes del 20 de maig.
 
 ---
 
@@ -426,6 +456,7 @@ gantt
 
 | Risc Identificat | Probabilitat | Impacte | Pla de Mitigació i Resposta |
 | :--- | :---: | :---: | :--- |
+| **Pèrdua de jornades lectives d'aula (vagues, incidències de centre o malaltia)** | Mitjana | Mitjà | **Bossa d'hores autònomes i portabilitat 100%:** El mòdul compta amb 48 h de treball autònom que absorbeixen qualsevol sessió perduda treballant en remot. Gràcies a **GitHub** i **VirtualBox 7.x**, tot l'entorn de VMs i codi s'executa idènticament des de casa sense dependre de la xarxa del centre. A més, el Gantt inclou sessions de coixí (*buffer*) abans de cada fita oficial. |
 | **Avaria de la connexió 4G rural** | Alta | Mitjà | El router Teltonika disposa de **doble SIM** amb failover automàtic d'operadora. El gateway reté les lectures al búfer local durant 72 hores sense pèrdua de dades (store-and-forward). |
 | **Tall elèctric a la granja** | Mitjana | Alt | El mini-SAI industrial de 24V manté el gateway, router i sensors operatius durant 2 hores. Els ventiladors de potència funcionen amb el grup electrògen dièsel propi de la granja. |
 | **Corrupció de dades per sobretensió a la línia RS485** | Mitjana | Alt | S'han instal·lat **aïlladors galvànics optoacoblats** a l'entrada de l'armari per protegir el microcontrolador i gateway contra llamps i sobretensions de commutació de motors. |
