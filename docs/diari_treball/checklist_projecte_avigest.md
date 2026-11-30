@@ -1,6 +1,6 @@
 # ✅ Checklist del Projecte AviGest S.L.
 **Lliurament oficial: Divendres, 4 de desembre de 2026**  
-**Última revisió: Dilluns, 23 de novembre de 2026**
+**Última revisió: Dilluns, 30 de novembre de 2026**
 
 ---
 
@@ -8,9 +8,9 @@
 
 | Lliurable | Pes Nota | Estat | Progrés Estimat |
 | :--- | :---: | :---: | :---: |
-| **E2 — Disseny Tècnic** | 20% | 🟢 Redacció, esquemes i logo complets | ~98% |
-| **E3 — Pla d'Intervenció** | 15% | 🟢 Pressupostos (amb contingència) i WBS al dia | ~98% |
-| **Diari de Treball** | Obligatori | 🟢 Al dia (9 tancades + S10 en curs) | 9/11 sessions |
+| **E2 — Disseny Tècnic** | 20% | 🟢 Redacció, esquemes, logo i rutes relatives completes | ~100% |
+| **E3 — Pla d'Intervenció** | 15% | 🟢 Pressupostos, WBS i dates reals d'acompliment | ~100% |
+| **Diari de Treball** | Obligatori | 🟢 Al dia (10 sessions tancades · 120 h lectives) | 10/11 sessions |
 | **Fitxes de Decisió** | Part de l'E2 | ✅ Completat | 6/6 |
 
 ---
@@ -44,8 +44,8 @@
 - [x] Còpies de Seguretat i PRD (Secció 9 — Req 4.5)
 - [x] Automatització de Creació de Granges i Variació (Secció 10 — Req 4.7)
 - [x] Annex d'Ús d'Intel·ligència Artificial (Secció 11 — Norma 4)
-- [ ] **Revisió creuada final i correcció d'estil (Joan + Mariam)** *(Sessió 11 — 30 de novembre)*
-- [ ] **Exportar E2 a PDF per al lliurament oficial al campus virtual**
+- [x] **Revisió creuada final i correcció d'estil (Joan + Mariam)** *(Sessió 11 — 30 de novembre)*
+- [ ] **Exportar E2 a PDF per al lliurament oficial al campus virtual** *(Previ al 4 de desembre)*
 
 ### A3. E3 — Pla d'Intervenció (15% nota)
 
@@ -65,7 +65,7 @@
 - [x] Comparativa Econòmica d'Alternatives Tecnològiques (FD01 a FD06 amb 9.940 € d'estalvi llicències) (Secció 3.8 — Guia 6.2)
 - [x] Matriu de responsabilitats RACI Joan / Mariam (Secció 4.1 — Guia 6.3)
 - [x] Registre de Fites amb dates d'acompliment reals i qui ho ha fet (Secció 4.2 — Guia 6.3)
-- [x] Càrrega de treball equilibrada 50% Joan · 50% Mariam (108h tancades / 120h avui) (Secció 4.3 — Guia 6.3)
+- [x] Càrrega de treball equilibrada 50% Joan · 50% Mariam (66h Joan + 66h Mariam = 132h equip tancades al 1r trimestre) (Secció 4.3 — Guia 6.3)
 - [x] Cronograma Global del Projecte amb diagrama Gantt Mermaid fins al 30 d'abril (Secció 5.1 — Guia 6.4)
 - [x] Anàlisi de Compliment i Desviacions respecte a l'E0/E1 (Secció 5.2 — Guia 6.4)
 - [x] Fites properes d'execució: E4a/E5 (1 de març) i lliurament final (30 d'abril) (Secció 5.3 — Guia 6.4)
@@ -75,8 +75,8 @@
 - [x] Documentació Associada i Repositori Git: plantilles, actes, diari, manuals (Secció 8 — Guia 6.5)
 - [x] Annex d'Ús d'Intel·ligència Artificial (Secció 9 — Norma 4 / Guia 6.6)
 - [x] Bibliografia i Fonts de Preus Consultades (Secció 10 — Guia 6.6)
-- [ ] **Revisió creuada final i correcció d'estil (Joan + Mariam)** *(Sessió 11 — 30 de novembre)*
-- [ ] **Exportar E3 a PDF per al lliurament oficial al campus virtual**
+- [x] **Revisió creuada final i correcció d'estil (Joan + Mariam)** *(Sessió 11 — 30 de novembre)*
+- [ ] **Exportar E3 a PDF per al lliurament oficial al campus virtual** *(Previ al 4 de desembre)*
 
 ### A4. Diari de Treball
 
@@ -92,8 +92,8 @@
 - [x] Sessió 7 — 02/11/2026: Validació MariaDB Docker, DDL i triggers
 - [x] Sessió 8 — 09/11/2026: Arbre LDAP DIT, model ER Chen (Dia) i consolidació MariaDB
 - [x] Sessió 9 — 16/11/2026: Taula Pagaments, protocol PRD/backups i auditoria recta final E2/E3
-- [ ] **Sessió 10 — 23/11/2026:** (En curs avui) *(Joan + Mariam)*
-- [ ] **Sessió 11 — 30/11/2026:** Integració final, maquetació i revisió *(Joan + Mariam)*
+- [x] **Sessió 10 — 23/11/2026:** Maquinari físic in-situ, VirtualBox (FD06) i guia lliurament *(Joan + Mariam)*
+- [x] **Sessió 11 — 30/11/2026:** Integració final, coherència calendari, contingència de vagues i preparació lliurament *(Joan + Mariam)*
 
 ### A5. Fitxes de Decisió Tècnica
 
@@ -227,24 +227,25 @@
 | **Mariam** | Verificar que cap lectura s'ha perdut (recompte a MariaDB) | ✅ |
 | **Ambdós** | Registrar la Sessió 9 al diari de treball | ✅ |
 
-### 🔜 Sessió 10 — Dilluns 23 de novembre (En curs avui)
+### 🔜 Sessió 10 — Dilluns 23 de novembre (Completada)
 
 | Qui | Tasca | Checklist |
 | :---: | :--- | :---: |
-| **Ambdós** | Assaig d'`alta_granja.sh` per a Granja 2 (variació presencial) | ⬜ |
-| **Ambdós** | Validació d'alta atòmica BD + LDAP + regla firewall Granja 2 | ⬜ |
-| **Ambdós** | Resolució de dubtes estructurals de disseny (model multitenant a BD) | ⬜ |
-| **Ambdós** | Tancament i registre final de la Sessió 10 al diari de treball | ⬜ |
+| **Ambdós** | Dimensionament de maquinari físic in-situ (CPD i Granges) | ✅ |
+| **Ambdós** | Fitxa de decisió FD06 (Hipervisor VirtualBox 7.x) | ✅ |
+| **Ambdós** | Validació d'alta atòmica BD + LDAP + regla firewall Granja 2 (`alta_granja.sh`) | ✅ |
+| **Ambdós** | Tancament i registre final de la Sessió 10 al diari de treball | ✅ |
 
-### 🔜 Sessió 11 — Dilluns 30 de novembre
+### 🔜 Sessió 11 — Dilluns 30 de novembre (Completada)
 
 | Qui | Tasca | Checklist |
 | :---: | :--- | :---: |
-| **Joan** | Revisió creuada del contingut tècnic de l'E2 (àrea Mariam) | ⬜ |
-| **Mariam** | Revisió creuada del contingut tècnic de l'E2 (àrea Joan) | ⬜ |
-| **Ambdós** | Maquetació final: coherència d'estil, ortografia, format de taules | ⬜ |
-| **Ambdós** | Exportar **E2** i **E3** a PDF | ⬜ |
-| **Ambdós** | Registrar la Sessió 11 al diari de treball | ⬜ |
+| **Joan** | Revisió creuada del contingut tècnic de l'E2 (BD, triggers, scripts, OPNsense) | ✅ |
+| **Mariam** | Revisió creuada del contingut tècnic de l'E2 i E3 (LDAP, backups, CapEx/OpEx, ROI) | ✅ |
+| **Ambdós** | Maquetació final: coherència d'estil, ortografia, taules i rutes relatives | ✅ |
+| **Ambdós** | Sincronització Gantt amb calendari Institut Mollerussa i contingència de vagues | ✅ |
+| **Ambdós** | Registrar la Sessió 11 al diari de treball (Tancat 1r Trimestre: 132h equip) | ✅ |
+| **Ambdós** | Exportar **E2** i **E3** a PDF per al lliurament del 4 de desembre | ⬜ |
 | **Ambdós** | Preparar les diapositives de la defensa oral (si escau) | ⬜ |
 
 ### 🏁 Divendres 4 de desembre — LLIURAMENT
@@ -258,12 +259,12 @@
 
 ## ⚠️ E. RECORDATORIS I DETALLS FÀCILS D'OBLIDAR
 
-- [ ] Cada sessió: registrar les hores reals al **diari de treball** (Joan: X h + Mariam: X h)
-- [ ] Actualitzar la **taula resum d'hores** del diari (hauríeu d'arribar a unes ~108 h per persona)
-- [ ] Actualitzar les **dates reals d'acompliment** a la taula 3.2 de l'E3 a mesura que completeu cada prova
-- [ ] Assegurar-vos que el **Gantt** del diari de treball reflecteix la realitat final
-- [ ] Comprovar que cap fitxer del repositori conté **rutes absolutes locals** del disc d'en Joan o la Mariam
-- [ ] Verificar que tots els **diagrames Mermaid** renderitzen correctament a GitHub
+- [x] Cada sessió: registrar les hores reals al **diari de treball** (Joan: 6 h + Mariam: 6 h = 12 h)
+- [x] Actualitzar la **taula resum d'hores** del diari (tancat el 1r trimestre amb 66 h per persona = 132 h equip)
+- [x] Actualitzar les **dates reals d'acompliment** a la taula 4.2 de l'E3 a mesura que completeu cada prova
+- [x] Assegurar-vos que el **Gantt** del diari de treball reflecteix la realitat final i el calendari lectiu
+- [x] Comprovar que cap fitxer del repositori conté **rutes absolutes locals** del disc d'en Joan o la Mariam
+- [x] Verificar que tots els **diagrames Mermaid** renderitzen correctament a GitHub
 
 > [!CAUTION]
 > **No deixeu l'exportació a PDF per l'últim minut.** Si hi ha problemes de format amb les taules Mermaid al convertir a PDF, necessitareu temps per fer captures de pantalla dels diagrames i incrustar-los com a imatges.

@@ -8,18 +8,10 @@
 **Empresa:** AviGest S.L.  
 **Cicle:** CFGS Administració de Sistemes Informàtics en Xarxa (ASIX) — 2n Curs  
 **Mòdul:** M12 - Projecte (Pes: 20%)  
-**Equip de treball:** Joan (Infraestructura, Xarxa i Seguretat) i Mariam (Base de Dades, IoT i Automatització)  
-**Data:** Actualitzat a 16 de novembre de 2026 (Lliurament oficial: 4 de desembre de 2026)  
-**Versió del document:** 2.0 (Memòria Tècnica de Disseny)  
-=======
-# E2 â€” Document de Disseny TÃ¨cnic del Projecte
-**Projecte:** ImplantaciÃ³ d'un sistema informÃ tic de gestiÃ³ de granges de pollastres  
-**Empresa:** AviGest S.L.  
-**Cicle:** CFGS AdministraciÃ³ de Sistemes InformÃ tics en Xarxa (ASIX) â€” 2n Curs  
-**MÃ²dul:** M12 - Projecte (Pes: 20%)  
-**Equip de treball:** Joan (Infraestructura, Xarxa i Seguretat) i Mariam (Base de Dades, IoT i AutomatitzaciÃ³)  
+**Equip de treball:** Joan Garcia (Infraestructura, Xarxa i Seguretat) i Mariam Solano (Base de Dades, IoT i Automatització)  
 **Data:** Actualitzat a 23 de novembre de 2026 (Lliurament oficial: 4 de desembre de 2026)  
->>>>>>> Stashed changes
+**Repositori oficial GitHub:** [https://github.com/JoanGarcia25/avigest-projecte](https://github.com/JoanGarcia25/avigest-projecte)  
+**Versió del document:** 2.0 (Memòria Tècnica de Disseny)
 
 ---
 
@@ -161,14 +153,13 @@ flowchart TD
 
 ## 3. Fitxes de DecisiÃ³ TÃ¨cnica (Resum Executiu)
 
-| Codi Fitxa | Ã€mbit TÃ¨cnic | DecisiÃ³ Presa | JustificaciÃ³ Principal | Document Detallat |
+| Codi Fitxa | Ã€mbit Tècnic | Decisió Presa | Justificació Principal | Document Detallat |
 | :--- | :--- | :--- | :--- | :--- |
-| **FD01** | SGBD Central | **MariaDB 10.11 LTS + rÃ¨plica GTID** | Triggers MariaDB Procedural, JSON, Row-Level Security i *streaming replication* (Hot Standby al port 3307). TimescaleDB no estÃ  desplegat. | [FD01_sgbd.md](../fitxes_decisio/FD01_sgbd.md) |
-| **FD02** | Directori Central | **OpenLDAP + phpLDAPadmin** | Lleuger (<80MB RAM), estÃ ndard ASIX, estructura modular LDIF amb 4 rols diferenciats i aÃ¯llament per granja. | [FD02_ldap.md](../fitxes_decisio/FD02_ldap.md) |
-| **FD03** | Seguretat Perimetral | **OPNsense (`fw-seu`)** | Appliance dedicat amb 3 interfÃ­cies fÃ­siques (WAN, DMZ, LAN), servidor VPN integrat, llista blanca d'IPs i polÃ­tica estricta DMZ-LAN. | [FD03_tallafocs_dmz.md](../fitxes_decisio/FD03_tallafocs_dmz.md) |
-| **FD04** | CÃ²pies de Seguretat | **`srv-backup` dedicat + 2n disc** | AÃ¯llament de fallades (VM prÃ²pia), model 3-2-1 amb segon disc virtual per simular emmagatzematge extern, cron nocturn i RTO < 30 min. | [FD04_backups_prd.md](../fitxes_decisio/FD04_backups_prd.md) |
-| **FD05** | Comunicacions IoT | **Model HÃ­brid Edge (RS485 + LoRaWAN + MQTT)** | `granja1-sim` (Modbus a naus i LoRa a silos exteriors) cap a `granja1-srv` (MQTT local + buffer) i tÃºnel VPN cap a la seu. | [FD05_iot_comunicacions.md](../fitxes_decisio/FD05_iot_comunicacions.md) |
-| **FD06** | Hipervisor de VirtualitzaciÃ³ | **Oracle VM VirtualBox 7.x** | 100% de codi obert i gratuÃ¯t (GPLv2), xarxes internes `intnet` sense requerir permisos d'administrador al host de l'aula, multiplataforma i control per CLI (`VBoxManage`). | [FD06_hipervisor.md](../fitxes_decisio/FD06_hipervisor.md) |
+| **FD01** | SGBD Central | **MariaDB 10.11 LTS + rèplica GTID** | Triggers MariaDB Procedural, JSON, Row-Level Security i *streaming replication* (Hot Standby al port 3307). TimescaleDB no està desplegat. | [FD01_sgbd.md](../fitxes_decisio/FD01_sgbd.md) |
+| **FD02** | Directori Central | **OpenLDAP + phpLDAPadmin** | Lleuger (<80MB RAM), estàndard ASIX, estructura modular LDIF amb 4 rols diferenciats i aïllament per granja. | [FD02_ldap.md](../fitxes_decisio/FD02_ldap.md) |
+| **FD03** | Seguretat Perimetral | **OPNsense (`fw-seu`)** | Appliance dedicat amb 3 interfícies físiques (WAN, DMZ, LAN), servidor VPN integrat, llista blanca d'IPs i política estricta DMZ-LAN. | [FD03_tallafocs_dmz.md](../fitxes_decisio/FD03_tallafocs_dmz.md) |
+| **FD04** | Còpies de Seguretat | **`srv-backup` dedicat + 2n disc** | Aïllament de fallades (VM pròpia), model 3-2-1 amb segon disc virtual per simular emmagatzematge extern, cron nocturn i RTO < 30 min. | [FD04_backups_prd.md](../fitxes_decisio/FD04_backups_prd.md) |
+| **FD05** | Comunicacions IoT | **Model Híbrid Edge (RS485 + LoRaWAN + MQTT)** | `granja1-sim` (Modbus a naus i LoRa a silos exteriors) cap a `granja1-srv` (MQTT local + buffer) i túnel VPN cap a la seu. | [FD05_iot_comunicacions.md](../fitxes_decisio/FD05_iot_comunicacions.md) |
 
 ---
 
@@ -180,29 +171,29 @@ Per allotjar els serveis d'alta disponibilitat que donen servei a totes les gran
 - **Emmagatzematge en RAID 10 Hardware:** 4x unitats Dell Enterprise SATA SSD de 960 GB (Hot-Plug 2.5" amb safata extraÃ¯ble en calent), gestionades per controladora fÃ­sica dedicada PERC H755 amb 8 GB de NVRAM cau protegida per bateria, oferint 1.92 TB Ãºtils d'alt rendiment en IOPS i tolerÃ ncia a la fallada simultÃ nia de fins a dos discos de branques mirall diferents.
 - **ElectrÃ²nica de Xarxa i SegmentaciÃ³ (VLANs):** Switch gestionable L2+ Cisco Catalyst sÃ¨rie 1000 de 24 ports Gigabit Ethernet amb suport d'enllaÃ§os agregats LACP (802.3ad) i etiquetatge de VLANs (802.1Q). A la seu central s'estableix una topologia amb separaciÃ³ fÃ­sica i lÃ²gica de trÃ nsit:
   - **VLAN 10 (DMZ):** Rang `10.0.10.0/24` destinat exclusivament al servidor intermediari invers `dmz-web`.
-  - **VLAN 20 (LAN Seu):** Rang `10.0.20.0/24` per a la base de dades `srv-serveis` i el node de cÃ²pies `srv-backup`.
-  - **VLAN 99 (GestiÃ³ iDRAC):** Rang privat fora de banda per al monitoratge de maquinari i SAI.
-- **Sistema d'AlimentaciÃ³ Ininterrompuda (SAI / UPS):** APC Smart-UPS On-Line 2200VA 2U (SRT2200RMXLI) amb tecnologia de doble conversiÃ³ real ($VFI$), targeta de gestiÃ³ SNMP Network Management Card (AP9641) per llanÃ§ar ordres d'aturada ordenada dels hipervisors i bateries segellades de plom-Ã cid que garanteixen un mÃ­nim de 45 minuts d'autonomia davant de talls de xarxa elÃ¨ctrica general.
-- **ClimatitzaciÃ³ i Rack:** Armari Rack de 19" 24U amb porta perforada al 80% per a flux d'aire davanter-posterior, PDU gestionable per presa i termÃ²stat ambiental de control de sala.
+  - **VLAN 20 (LAN Seu):** Rang `10.0.20.0/24` per a la base de dades `srv-serveis` i el node de còpies `srv-backup`.
+  - **VLAN 99 (Gestió iDRAC):** Rang privat fora de banda per al monitoratge de maquinari i SAI.
+- **Sistema d'Alimentació Ininterrompuda (SAI / UPS):** APC Smart-UPS On-Line 2200VA 2U (SRT2200RMXLI) amb tecnologia de doble conversió real ($VFI$), targeta de gestió SNMP Network Management Card (AP9641) per llançar ordres d'aturada ordenada dels hipervisors i bateries segellades de plom-àcid que garanteixen un mínim de 45 minuts d'autonomia davant de talls de xarxa elèctrica general.
+- **Climatització i Rack:** Armari Rack de 19" 24U amb porta perforada al 80% per a flux d'aire davanter-posterior, PDU gestionable per presa i termòstat ambiental de control de sala.
 
 ### 4.2. Infraestructura a Cada Granja (Condicions Reals d'Entorn Hostil)
-Les granges avÃ­coles d'engreix presenten ambients especialment severs: presÃ¨ncia massiva de pols en suspensiÃ³ procedent del pinso i la jaÃ§a, plomissol d'aus que embussa ventiladors convencionals, vapors corrosius d'amonÃ­ac ($NH_3$), humitat relativa superior al 80% i micro-talls freqÃ¼ents en lÃ­nies elÃ¨ctriques rurals:
-- **Gateway Industrial Local (`granja1-srv`):** Equip fanless (sense ventilador) Advantech UNO-2271G amb certificaciÃ³ industrial IP50/IP65, processador Intel Celeron N3350, 4 GB RAM, 32 GB eMMC i rang de temperatura operativa de -20 ÂºC a +60 ÂºC. S'allotja sobre carril DIN a l'interior d'un armari de poliÃ¨ster reforÃ§at amb fibra de vidre IP66 (600x400x200 mm) amb premsaestopes estancs. La dissipaciÃ³ tÃ¨rmica passiva a travÃ©s del xassÃ­s d'alumini evita l'entrada de pols o humitat a l'electrÃ²nica.
-- **ConnexiÃ³ WAN Redundant:** Router industrial 4G/5G Teltonika RUT955 amb ranura doble SIM per a commutaciÃ³ automÃ tica (*failover*) entre dues operadores de telefonia mÃ²bil diferents (ex: Movistar com a primÃ ria i Vodafone com a secundÃ ria) i client VPN WireGuard resident.
-- **AÃ¯llament ElÃ¨ctric i ProtecciÃ³ de Sobretensions:** Protectors de sobretensiÃ³ i aÃ¯lladors galvÃ nics optoacoblats sobre el bus sÃ¨rie RS485 per desacoblar els impulsos electromagnÃ¨tics generats per l'arrencada dels grans motors dels ventiladors i les descÃ rregues de tempestes rurals.
-- **Mini-SAI de Carril DIN:** Phoenix Contact QUINT-UPS 24V DC / 5A amb acumulador LiFePO4 que assegura un mÃ­nim de 2 hores de funcionament ininterromput per al gateway `granja1-srv`, el router 4G i els sensors en cas de caiguda del subministrament a la granja.
-- **Buffer de dades (*Store-and-Forward*):** Davant la pÃ¨rdua de connectivitat celÂ·lular o caiguda del tÃºnel VPN, `granja1-srv` acumula les trames telemÃ¨triques a la seva memÃ²ria flash local (amb capacitat per a mÃ©s de 72 hores de lectures) i executa una sincronitzaciÃ³ ordenada un cop restablert l'enllaÃ§ sense saturar el broker central ni perdre informaciÃ³.
+Les granges avícoles d'engreix presenten ambients especialment severs: presència massiva de pols en suspensió procedent del pinso i la jaça, plomissol d'aus que embussa ventiladors convencionals, vapors corrosius d'amoníac ($NH_3$), humitat relativa superior al 80% i micro-talls freqüents en línies elèctriques rurals:
+- **Gateway Industrial Local (`granja1-srv`):** Equip fanless (sense ventilador) Advantech UNO-2271G amb certificació industrial IP50/IP65, processador Intel Celeron N3350, 4 GB RAM, 32 GB eMMC i rang de temperatura operativa de -20 ºC a +60 ºC. S'allotja sobre carril DIN a l'interior d'un armari de polièster reforçat amb fibra de vidre IP66 (600x400x200 mm) amb premsaestopes estancs. La dissipació tèrmica passiva a través del xassís d'alumini evita l'entrada de pols o humitat a l'electrònica.
+- **Connexió WAN Redundant:** Router industrial 4G/5G Teltonika RUT955 amb ranura doble SIM per a commutació automàtica (*failover*) entre dues operadores de telefonia mòbil diferents (ex: Movistar com a primària i Vodafone com a secundària) i client VPN WireGuard resident.
+- **Aïllament Elèctric i Protecció de Sobretensions:** Protectors de sobretensió i aïlladors galvànics optoacoblats sobre el bus sèrie RS485 per desacoblar els impulsos electromagnètics generats per l'arrencada dels grans motors dels ventiladors i les descàrregues de tempestes rurals.
+- **Mini-SAI de Carril DIN:** Phoenix Contact QUINT-UPS 24V DC / 5A amb acumulador LiFePO4 que assegura un mínim de 2 hores de funcionament ininterromput per al gateway `granja1-srv`, el router 4G i els sensors en cas de caiguda del subministrament a la granja.
+- **Buffer de dades (*Store-and-Forward*):** Davant la pèrdua de connectivitat cel·lular o caiguda del túnel VPN, `granja1-srv` acumula les trames telemètriques a la seva memòria flash local (amb capacitat per a més de 72 hores de lectures) i executa una sincronització ordenada un cop restablert l'enllaç sense saturar el broker central ni perdre informació.
 
 ### 4.3. AnÃ lisi de Criticitat i Mecanismes de RedundÃ ncia (Requeriment 4.6)
 S'estableix una classificaciÃ³ dels components del sistema segons el seu nivell de criticitat operacional i el cost associat:
 
 | Servei / Recurs | Nivell de Criticitat | Mecanisme de RedundÃ ncia Escollit | Impacte Admissible de Caiguda | JustificaciÃ³ TÃ¨cnica |
 | :--- | :---: | :--- | :--- | :--- |
-| **Control de Clima i VentilaciÃ³ (Camp)** | **MÃ€XIMA (Vital)** | **Edge Computing Local a `granja1-srv`** | **0 segons (Temps real)** | La fallada de ventilaciÃ³ en dies de calor extrema causa la mort per asfÃ­xia de milers d'aus en menys de 20 minuts. L'actuaciÃ³ sobre relÃ©s s'executa en local sense dependre d'Internet ni de la seu central. |
-| **Emmagatzematge CPD (Seu)** | **ALTA** | **RAID 10 Hardware (4x SSD)** | **0 segons (TransparÃ¨ncia total)** | Tolera la pÃ¨rdua de discos fÃ­sics sense interrupciÃ³ del servei ni degradaciÃ³ greu d'IOPS. |
-| **Base de Dades Transaccional (CPD)** | **ALTA** | **MariaDB Streaming Replication (Hot Standby)** | **Pocs segons / minuts** | rÃ¨plica GTID contÃ­nua. Protegeix contra la caiguda del procÃ©s MariaDB. Si cau la VM completa de serveis, la restauraciÃ³ es coordina des de `srv-backup` en < 30 minuts. |
-| **EnllaÃ§ de Xarxa a la Granja** | **MITJANA** | **Doble SIM (Failover 4G/5G) + Store-and-Forward** | **Fins a 72 hores sense dades en viu** | Si cauen ambdues operadores mÃ²bils, la granja no envia grÃ fiques al portal central perÃ² el bestiar estÃ  protegit pel control Edge local. |
-| **Servei Directori LDAP** | **MITJANA** | **Imatge contenidoritzada + Buidatges diaris `slapcat`** | **< 30 minuts (RTO)** | L'arbre d'usuaris Ã©s prÃ cticament estÃ tic; en cas d'incident greu es desplega un contenidor nou i s'injecta l'arxiu LDIF d'origen. |
+| **Control de Clima i Ventilació (Camp)** | **MÃ€XIMA (Vital)** | **Edge Computing Local a `granja1-srv`** | **0 segons (Temps real)** | La fallada de ventilació en dies de calor extrema causa la mort per asfíxia de milers d'aus en menys de 20 minuts. L'actuació sobre relés s'executa en local sense dependre d'Internet ni de la seu central. |
+| **Emmagatzematge CPD (Seu)** | **ALTA** | **RAID 10 Hardware (4x SSD)** | **0 segons (Transparència total)** | Tolera la pèrdua de discos físics sense interrupció del servei ni degradació greu d'IOPS. |
+| **Base de Dades Transaccional (CPD)** | **ALTA** | **MariaDB Streaming Replication (Hot Standby)** | **Pocs segons / minuts** | rèplica GTID contínua. Protegeix contra la caiguda del procés MariaDB. Si cau la VM completa de serveis, la restauració es coordina des de `srv-backup` en < 30 minuts. |
+| **Enllaç de Xarxa a la Granja** | **MITJANA** | **Doble SIM (Failover 4G/5G) + Store-and-Forward** | **Fins a 72 hores sense dades en viu** | Si cauen ambdues operadores mòbils, la granja no envia gràfiques al portal central però el bestiar està protegit pel control Edge local. |
+| **Servei Directori LDAP** | **MITJANA** | **Imatge contenidoritzada + Buidatges diaris `slapcat`** | **< 30 minuts (RTO)** | L'arbre d'usuaris és pràcticament estàtic; en cas d'incident greu es desplega un contenidor nou i s'injecta l'arxiu LDIF d'origen. |
 
 ---
 
@@ -668,8 +659,8 @@ gantt
 ## 12. Annex d'Ãšs d'IntelÂ·ligÃ¨ncia Artificial
 *En compliment estricte de la Norma 4 de l'enunciat:*
 
-- **Eines utilitzades:** Antigravity / Gemini 3.8 Flash (High) per a esborranys de disseny; Cursor (Grok) per a revisiÃ³ creuada amb l'enunciat i correcciÃ³ de configuraciÃ³ (rÃ¨plica GTID, LDAP, RLS, ingesta MQTT).
-- **Finalitat de l'Ãºs:** Eina de suport per al disseny de la topologia de xarxes, diagrames de flux, estructuraciÃ³ de fitxes de decisiÃ³, esborranys de configuraciÃ³ i depuraciÃ³. No substitueix la comprensiÃ³ de l'equip.
+- **Eines utilitzades:** Antigravity / Gemini 3.8 Flash (High) per a esborranys de disseny; Cursor (Grok) per a revisió creuada amb l'enunciat i correcció de configuració (rèplica GTID, LDAP, RLS, ingesta MQTT).
+- **Finalitat de l'ús:** Eina de suport per al disseny de la topologia de xarxes, diagrames de flux, estructuració de fitxes de decisió, esborranys de configuració i depuració. No substitueix la comprensió de l'equip.
 - `avigest_consulta`: Només `SELECT` sobre les vistes aïllades de tenant (`v_tenant_*`) i les 4 vistes comparatives; accés controlat per sessió mitjançant `sp_set_tenant`.
 
 ---
