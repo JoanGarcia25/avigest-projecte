@@ -9,9 +9,9 @@
 | :--- | :--- |
 | **Centre i Cicle:** | **Institut Mollerussa** · CFGS Administració de Sistemes Informàtics en Xarxa (ASIX 2n) · Curs 2026–2027 |
 | **Mòdul i Avaluació:** | **M12 - Projecte** · **E2** (Disseny Tècnic, RA2: 20%) + **E3** (Pla d'Intervenció, RA3: 15%) = **35% nota final** |
-| **Equip d'Enginyeria:** | **Joan Garcia** (Infraestructura, Xarxa, Seguretat i Serveis) · **Mariam Solano** (Dades, IoT i Automatització) |
-| **Càrrega Lectiva Oficial:** | 198 hores per alumne (396 hores equip) · 1r Trimestre completat: 66 h + 66 h = **132 hores d'aula** |
-| **Dates Oficials:** | Actualitzat: **30 de novembre de 2026** · Lliurament oficial: **Divendres, 4 de desembre de 2026** |
+| **Equip d'Enginyeria:** | **Grup K** — **Joan Garcia Pizarro** i **Mariam Solano Guzmán** |
+| **Càrrega Lectiva Oficial:** | 198 hores per alumne (396 hores equip) · 1a Avaluació completada: 66 h + 66 h = **132 hores d'aula** |
+| **Dates Oficials:** | Actualitzat: **30 de novembre de 2026** · Lliurament oficial: **Divendres, 4 de desembre de 2026** · Defensa: **Dilluns, 14 de desembre de 2026** |
 | **Versió i Repositori:** | **Versió 3.0 (Definitiva E2+E3)** · [https://github.com/JoanGarcia25/avigest-projecte](https://github.com/JoanGarcia25/avigest-projecte) |
 
 ---
@@ -31,11 +31,11 @@ Aquest dossier unificat integra en un únic document els lliurables **E2** i **E
 | **[E2 · Secció 6]** | Directori Centralitzat OpenLDAP | **E2** | 20% | Req. 4.2: Arbre DIT (`esquema_ldap.png`), 4 rols i aïllament |
 | **[E2 · Secció 7]** | Base de Dades MariaDB 10.11 LTS | **E2** | 20% | Req. 4.3: Model ER Chen, 3FN, `pagaments`, triggers, 4 vistes, rols |
 | **[E2 · Secció 8]** | Arquitectura IoT i Inventari Industrial | **E2** | 20% | Req. 4.8 i R4: RS485 + LoRaWAN, Edge i freqüències de mostreig |
-| **[E2 · Secció 9]** | Còpies de Seguretat i PRD (`srv-backup`) | **E2** | 20% | Req. 4.5: Estratègia 3-2-1, 2n disc, RTO ≤ 30 min, RPO < 1 h |
+| **[E2 · Secció 9]** | Còpies de Seguretat i PRD (`srv-backup`) | **E2** | 20% | Req. 4.5: Estratègia 3-2-1, 2n disc simulat, RTO ≤ 30 min, RPO 24 h (0 pèrdua IoT < 72 h) |
 | **[E2 · Secció 10]** | Automatització i Variació Granja 2 | **E2** | 20% | Req. 4.7 i prova presencial Pàg. 8 (`alta_granja.sh`) |
 | **[E2 · Secció 11]** | Fases d'Execució i Criteris d'Acabament | **E2** | 20% | Guia 3.14 / Req. 4.0: Fases 0–4, fites i criteris objectius |
 | **[E3 · Secció 1–2]** | Objectius Operatius i Recursos M12 | **E3** | 15% | Guia 6.1: Recursos humans (198h/alumne), FOSS i VirtualBox |
-| **[E3 · Secció 3]** | Pressupostos CapEx/OpEx, ROI i Estalvi FOSS | **E3** | 15% | Guia 6.2: CPD (7.800 €), Granja (4.136 €), ROI < 9m, estalvi 9.940 € |
+| **[E3 · Secció 3]** | Pressupostos CapEx/OpEx, ROI i Estalvi FOSS | **E3** | 15% | Guia 6.2: CPD (7.800 €), Granja (4.136 €), ROI ≈ 9,7 mesos, estalvi 9.940 € |
 | **[E3 · Secció 4]** | Assignació de Tasques, RACI i Dates Reals | **E3** | 15% | Guia 6.3: Matriu RACI i registre de fites amb dates d'acompliment |
 | **[E3 · Secció 5]** | Planificació del Curs i Calendari Escolar | **E3** | 15% | Guia 6.4 i Req. 4.0: Gantt 2026–2027 (Institut Mollerussa) i WBS |
 | **[E3 · Secció 6]** | Procediment d'Intervenció a Camp (32h) | **E3** | 15% | Guia 6.5: Protocol d'instal·lació en 2 dies i proves d'acceptació |
@@ -45,7 +45,7 @@ Aquest dossier unificat integra en un únic document els lliurables **E2** i **E
 
 ---
 
-<div style="page-break-before: always;"></div>
+
 
 # PART I: LLIURABLE E2 — DOCUMENT DE DISSENY TÈCNIC (20%)
 
@@ -58,8 +58,8 @@ El sistema s'adreça principalment a empreses integradores avícoles que necessi
 Per assolir els objectius de disponibilitat, ciberseguretat i continuïtat de negoci sota condicions rurals adverses, s'han pres les següents **decisions estructurals clau**:
 1. **Seguretat Perimetral i Aïllament de Zones:** Desplegament del tallafocs dedicat **OPNsense** amb una política estricta de tall per defecte (*Default DROP*), accés WAN filtrat per llista blanca d'IPs cap a una DMZ aïllada i comunicació des de les granges mitjançant túnels xifrats d'alt rendiment amb **WireGuard**.
 2. **Arquitectura IoT Híbrida amb Edge Computing:** Combinació de cablejat industrial diferencial **RS485 (Modbus RTU)** dins de les naus (immune a interferències i pols) amb ràdio **LoRaWAN 868 MHz** per a la sensòrica de silos exteriors. El control crític d'actuadors (ventilació davant de risc de cop de calor a $T > 31^\circ\text{C}$) s'executa autònomament en local al gateway de granja (*Edge*), acompanyat d'un buffer *Store-and-Forward* de fins a 72 hores per tolerar talls d'Internet rural sense pèrdua de telemetria.
-3. **Plataforma de Dades Robustada:** Motor relacional **MariaDB 10.11 LTS** normalitzat en 3FN amb motor InnoDB, lògica de negoci mitjançant triggers i procediments emmagatzemats, aïllament multitenant per vistes segures i variables de sessió, i rèplica *Hot Standby* amb sincronització GTID.
-4. **Identitat Unificada i Continuïtat PRD:** Directori centralitzat **OpenLDAP** amb 4 rols diferenciats i servidor de còpies dedicat **`srv-backup`** amb segon disc simulat extern, assegurant un RPO diari (< 1 h real en IoT) i un RTO inferior a 30 minuts davant desastres.
+3. **Plataforma de Dades Robustada:** Motor relacional **MariaDB 10.11 LTS** normalitzat en 3FN amb motor InnoDB, lògica de negoci mitjançant triggers i procediments emmagatzemats, aïllament multitenant per vistes `SQL SECURITY DEFINER` i `sessio_tenant` (`CONNECTION_ID()`), i rèplica asíncrona per binlog amb GTID (al port 3307 en laboratori; a `srv-backup` en producció).
+4. **Identitat Unificada i Continuïtat PRD:** Directori centralitzat **OpenLDAP** amb 4 rols diferenciats i servidor de còpies dedicat **`srv-backup`** amb segon disc simulat extern, assegurant un RPO diari de 24 h (pèrdua 0 en IoT dins les 72 h del buffer) i un RTO inferior a 30 minuts davant desastres.
 
 ---
 
@@ -81,7 +81,7 @@ D'acord amb l'estudi de necessitats realitzat a l'E1, l'abast del projecte queda
   - Disseny i desplegament de la infraestructura del CPD central (servidors de serveis, directori OpenLDAP, base de dades MariaDB 10.11 LTS amb rèplica GTID i tallafocs OPNsense amb xarxes WAN, DMZ i LAN).
   - Seguretat perimetral amb DMZ, regles d'accés estricte mitjançant llista blanca d'adreces IP i túnel xifrat WireGuard entre les granges i la seu central.
   - Arquitectura IoT de recollida de telemetria mitjançant xarxa híbrida (RS485 Modbus a l'interior de les naus i LoRaWAN 868 MHz per a silos exteriors) amb suport Edge Computing per a actuacions immediates davant risc de cop de calor.
-  - Disseny relacional normalitzat en 3FN, procediments MariaDB Procedural per a control de llindars climàtics, alarmes automàtiques, Row Level Security (RLS) i consultes comparatives de negoci.
+  - Disseny relacional normalitzat en 3FN, procediments MariaDB per a control de llindars dinàmics per edat del lot (`regles_llindar`, RD 692/2010), alarmes automàtiques, aïllament multitenant (`sessio_tenant` + vistes `SQL SECURITY DEFINER`) i consultes comparatives de negoci.
   - Automatització d'alta ràpida de granges i usuaris mitjançant scripts bash (`alta_granja.sh`) per respondre a variacions de requeriment.
   - Pla de còpies de seguretat (3-2-1) i recuperació davant de desastres (PRD) amb servidor dedicat `srv-backup`.
 - **Exclòs de l'abast (Fores de l'abast inicial):**
@@ -121,7 +121,7 @@ L'entorn es desplega mitjançant un conjunt coordinat de màquines virtuals espe
 1. **`granja1-sim`:** Simula els sensors de temperatura/humitat (ESP32 via RS485 Modbus) i els sensors de silos (LoRaWAN amb ChirpStack) i envia les trames a `granja1-srv`.
 2. **`granja1-srv`:** Desa les lectures en un búfer local (*store-and-forward*), avalua les regles locals (si T > 31ºC activa el ventilador immediatament) i reenvia les lectures pel túnel VPN fins a `fw-seu`.
 3. **`fw-seu`:** Rep el trànsit de la VPN (`10.0.100.0/24`) i **només permet el pas cap al port MQTT 1883 de la LAN**. El xifratge l'aporta WireGuard; no s'exposa MQTTTLS (8883) sense certificats al laboratori.
-4. **`srv-serveis`:** Mosquitto rep les lectures. El contenidor **`avigest_mqtt_ingest`** les persisteix a **MariaDB 10.11 LTS**. La rèplica (port 3307) és un *Hot Standby* amb rèplica GTID. **OpenLDAP** autentica usuaris.
+4. **`srv-serveis`:** Mosquitto rep les lectures. El contenidor **`avigest_mqtt_ingest`** les persisteix a **MariaDB 10.11 LTS**. La rèplica (port 3307) utilitza replicació asíncrona per binlog amb GTID (a la mateixa VM en laboratori; a `srv-backup` en producció). **OpenLDAP** autentica usuaris.
 5. **`srv-backup`:** Màquina dedicada que executa les còpies de seguretat diàries amb `cron` i les arxiva en un segon disc virtual simulant una ubicació externa.
 6. **`dmz-web`:** L'únic servei exposat a Internet: rep les peticions dels clients (`pc-client`), aplica WAF i proxy invers Nginx, i només consulta a la LAN els ports estrictament indispensables (MariaDB 3306 i LDAP 389).
 
@@ -131,7 +131,7 @@ L'entorn es desplega mitjançant un conjunt coordinat de màquines virtuals espe
 
 | Codi Fitxa | Àmbit Tècnic | Decisió Presa | Justificació Principal | Document Detallat |
 | :--- | :--- | :--- | :--- | :--- |
-| **FD01** | SGBD Central | **MariaDB 10.11 LTS + rèplica GTID** | Triggers MariaDB Procedural, JSON, Row-Level Security i *streaming replication* (Hot Standby al port 3307). TimescaleDB no està desplegat. | [FD01_sgbd.md](fitxes_decisio/FD01_sgbd.md) |
+| **FD01** | SGBD Central | **MariaDB 10.11 LTS + rèplica GTID** | Triggers MariaDB, JSON, vistes `SQL SECURITY DEFINER` i replicació binlog/GTID (port 3307 en laboratori). | [FD01_sgbd.md](fitxes_decisio/FD01_sgbd.md) |
 | **FD02** | Directori Central | **OpenLDAP + phpLDAPadmin** | Lleuger (<80MB RAM), estàndard ASIX, estructura modular LDIF amb 4 rols diferenciats i aïllament per granja. | [FD02_ldap.md](fitxes_decisio/FD02_ldap.md) |
 | **FD03** | Seguretat Perimetral | **OPNsense (`fw-seu`)** | Appliance dedicat amb 3 interfícies físiques (WAN, DMZ, LAN), servidor VPN integrat, llista blanca d'IPs i política estricta DMZ-LAN. | [FD03_tallafocs_dmz.md](fitxes_decisio/FD03_tallafocs_dmz.md) |
 | **FD04** | Còpies de Seguretat | **`srv-backup` dedicat + 2n disc** | Aïllament de fallades (VM pròpia), model 3-2-1 amb segon disc virtual per simular emmagatzematge extern, cron nocturn i RTO < 30 min. | [FD04_backups_prd.md](fitxes_decisio/FD04_backups_prd.md) |
@@ -185,7 +185,7 @@ S'estableix una classificació dels components del sistema segons el seu nivell 
 | :--- | :---: | :--- | :--- | :--- |
 | **Control de Clima i Ventilació (Camp)** | **MÀXIMA (Vital)** | **Edge Computing Local a `granja1-srv`** | **0 segons (Temps real)** | La fallada de ventilació en dies de calor extrema causa la mort per asfíxia de milers d'aus en menys de 20 minuts. L'actuació sobre relés s'executa en local sense dependre d'Internet ni de la seu central. |
 | **Emmagatzematge CPD (Seu)** | **ALTA** | **RAID 10 Hardware (4x SSD)** | **0 segons (Transparència total)** | Tolera la pèrdua de discos físics sense interrupció del servei ni degradació greu d'IOPS. |
-| **Base de Dades Transaccional (CPD)** | **ALTA** | **MariaDB Streaming Replication (Hot Standby)** | **Pocs segons / minuts** | Rèplica GTID contínua. Protegeix contra la caiguda del procés MariaDB. Si cau la VM completa de serveis, la restauració es coordina des de `srv-backup` en < 30 minuts. |
+| **Base de Dades Transaccional (CPD)** | **ALTA** | **Replicació binlog/GTID (port 3307)** | **Pocs segons / minuts** | Rèplica GTID contínua. En laboratori resideix a `srv-serveis` (protegeix contra caiguda del procés); en producció es desplega a `srv-backup`. |
 | **Enllaç de Xarxa a la Granja** | **MITJANA** | **Doble SIM (Failover 4G/5G) + Store-and-Forward** | **Fins a 72 hores sense dades en viu** | Si cauen ambdues operadores mòbils, la granja no envia gràfiques al portal central però el bestiar està protegit pel control Edge local. |
 | **Servei Directori LDAP** | **MITJANA** | **Imatge contenidoritzada + Buidatges diaris `slapcat`** | **< 30 minuts (RTO)** | L'arbre d'usuaris és pràcticament estàtic; en cas d'incident greu es desplega un contenidor nou i s'injecta l'arxiu LDIF d'origen. |
 
@@ -207,7 +207,7 @@ En compliment del requisit d'avaluació de la guia oficial, s'especifica la matr
 | **R-05** | DMZ | `10.0.10.10` (`dmz-web`) | Qualsevol | `10.0.20.10` (`srv-serveis`) | 3306 | TCP | **PASS** | Consultes de la capa d'aplicació web a la base de dades MariaDB 10.11 LTS. |
 | **R-06** | DMZ | `10.0.10.10` (`dmz-web`) | Qualsevol | `10.0.20.10` (`srv-serveis`) | 389 / 636 | TCP | **PASS** | Autenticació d'usuaris i resolució de rols mitjançant OpenLDAP / LDAPS. |
 | **R-07** | DMZ | `10.0.10.0/24` (DMZ Net) | Qualsevol | `10.0.20.0/24` (LAN Net) | Qualsevol | Qualsevol | **DROP (Log)** | **Aïllament estricte DMZ->LAN:** Si la màquina web és compromesa, no pot pivotar a la LAN ni a `srv-backup`. |
-| **R-08** | VPN (WireGuard) | `10.0.100.10` (`granja1-srv`) | Qualsevol | `10.0.20.10` (`srv-serveis`) | 1883 / 8883 | TCP | **PASS** | Ingesta de lectures telemètriques des del gateway de camp al Broker MQTT central. |
+| **R-08** | VPN (WireGuard) | `10.0.100.10` (`granja1-srv`) | Qualsevol | `10.0.20.10` (`srv-serveis`) | 1883 | TCP | **PASS** | Ingesta de lectures telemètriques des del gateway de camp al Broker MQTT central (xifrat per WireGuard). |
 | **R-09** | VPN (WireGuard) | `10.0.100.0/24` (VPN Net) | Qualsevol | `10.0.20.0/24` (LAN Net) | Qualsevol | Qualsevol | **DROP (Log)** | Les granges tenen vetat l'accés directe a la BD, a LDAP i a qualsevol altre servei intern de la seu. |
 | **R-10** | LAN | `10.0.20.20` (`srv-backup`) | Qualsevol | `10.0.20.10` (`srv-serveis`) | 22 (SSH), 3306, 389 | TCP | **PASS** | Extracció programada de còpies de seguretat nocturnes (`mariadb-dump` i `slapcat`). |
 | **R-11** | LAN | `10.0.20.0/24` (LAN Net) | Qualsevol | Qualsevol (WAN) | 80, 443 | TCP | **PASS** | Sortida a Internet exclusiva per a actualitzacions de paquets del sistema operatiu (APT / Docker). |
@@ -250,7 +250,7 @@ L'aïllament requerit es garanteix mitjançant una doble barrera coordinada entr
    ```sql
    CALL sp_set_tenant(p_id_client := 1, p_id_granja := 1);
    ```
-3. Les polítiques de seguretat a nivell de fila (**Row Level Security - RLS**) de MariaDB filtren automàticament qualsevol sentència `SELECT`, impedint de forma matemàtica que un gestor de Bellpuig pugui visualitzar dades o alarmes d'Alcarràs.
+3. Les vistes `SQL SECURITY DEFINER` vinculades a `sessio_tenant` (`CONNECTION_ID()`) filtren automàticament qualsevol sentència `SELECT`, impedint que un gestor de Bellpuig pugui visualitzar dades o alarmes d'Alcarràs.
 
 ---
 
@@ -373,7 +373,7 @@ Per validar el compliment del **RTO ≤ 30 minuts**, s'ha establert el següent 
 1. **Invocació:** Execució de l'script [`infra/backups-prd/restaurar_avigest.sh`](../infra/backups-prd/restaurar_avigest.sh) indicant el paquet de còpia.
 2. **Validació del Hash:** L'script verifica `sha256sum -c` per comprovar que el paquet no s'ha corromput al disc.
 3. **Parada i neteja controlada:** Aturada temporal d'`avigest_mariadb` o recreació del volum de base de dades.
-4. **Restauració:** Injecció del bolcat amb `mariadb -u avigest_app -pavigest_secret_2026 avigest_db`.
+4. **Restauració:** Injecció del bolcat amb `mariadb -u avigest_admin avigest_db < avigest_db.sql` (credencials a `~/.my.cnf` amb permisos `600`).
 5. **Comprovació de salut:** Execució de la consulta `SELECT COUNT(*) FROM lectures_sensors;` i comprovació del panell executiu. El procediment complet triga menys de 8 minuts en laboratori.
 
 ---
@@ -434,11 +434,11 @@ L'execució del projecte es divideix en fases seqüencials amb fites i criteris 
 | :---: | :---: | :--- | :---: | :--- |
 | **Fase 0** | 14/09/2026 | Constitució d'equip, rols i cas de negoci. | **E0** (5%) | Repositori Git creat, rols Joan/Mariam assignats i tauler de tasques operatiu. |
 | **Fase 1** | 15/09 – 28/09/2026 | Estudi de mercat i anàlisi de necessitats del sector avícola. | **E1** (15%) | Document de necessitats entregat i defensat davant del tribunal (05/10). |
-| **Fase 2** | 01/10 – 04/12/2026 | Disseny tècnic de detall, modelat de BD, xarxa, IoT, PRD i pressupostos. | **E2 + E3** (35%) | Memòries E2 i E3 entregades en PDF, fitxes de decisió amb fonts i proves POC validades. |
+| **Fase 2** | 01/10 – 04/12/2026 | Disseny tècnic de detall, modelat de BD, xarxa, IoT, PRD i pressupostos. | **E2 + E3** (35%) | Memòries E2 i E3 entregades en PDF, fitxes de decisió amb fonts i proves POC validades. Defensa conjunta: 14/12/2026. |
 | **Fase 3** | 05/12 – 01/03/2027 | Desplegament de la infraestructura base de laboratoris i serveis centrals. | **E4a + E5a** (20%) | VMs `fw-seu`, `dmz-web`, `srv-serveis` i `srv-backup` operatives; Docker i LDAP funcionant. |
 | **Fase 4** | 02/03 – 30/04/2027 | Integració IoT a camp, simulació, proves Store-and-Forward i variació. | **E5b + E6 + E7** (25%) | Tot el sistema provat d'extrem a extrem, variació de la Granja 2 resolta i defensa oral final. |
 
-<div style="page-break-before: always;"></div>
+
 
 # PART II: LLIURABLE E3 — PLA D'INTERVENCIÓ, RECURSOS I COSTOS (15%)
 
@@ -624,7 +624,7 @@ Aquesta partida d'enginyeria de sistemes cobreix la preparació inicial del serv
 - Una granja de 2 naus cria una mitjana de **50.000 pollastres d'engreix per cicle** (5 cicles anuals = 250.000 aus a l'any).
 - **Reducció de mortalitat per estrès tèrmic:** A les comarques de Lleida, les onades de calor a l'estiu provoquen puntes de mortalitat del 3-5%. Gràcies a l'actuació automàtica en menys de 2 segons dels ventiladors i nebulitzadors mitjançant els triggers de la base de dades, es redueix la mortalitat en almenys un 1,0%. Això suposa salvar **2.500 pollastres a l'any**, que a un valor mitjà de 1,80 €/au representen **4.500,00 € d'estalvi directe anual**.
 - **Eficiència en alimentació i consum d'aigua:** La monitorització per LoRaWAN de les sitges permet detectar embossos de pinso o fuites d'aigua a l'instant, reduint les pèrdues en un 2% (**~1.200,00 € / any**).
-- **Termini d'amortització:** El ramader amortitza la inversió total de 4.136 € en **menys de 9 mesos** (abans de finalitzar el segon cicle d'engreix).
+- **Termini d'amortització:** El ramader amortitza la inversió inicial en **≈ 9,7 mesos** (4.136 € / 425 €/mes d'estalvi net; en escenari conservador ~13 mesos i en optimista ~7,5 mesos).
 
 #### C) Inversió Inicial Global d'AviGest S.L. (Posada en marxa de la companyia):
 
@@ -701,11 +701,11 @@ En compliment directe de la instrucció de l'enunciat (*"marcar dates d'acomplim
 | **Reestructuració pressupostària E3** | E3 | Joan / Mariam | 23/11/2026 | **23/11/2026** | **Completat** | Pressupost per granja (4.136 €), 2 dies/32h in-situ i quota SaaS de 50 €/mes. |
 | **Proves de variació (Granja 2)** | 4.7 | Joan / Mariam | 23/11/2026 | **23/11/2026** | **Completat** | Validació d'`alta_granja.sh` (MariaDB, LDAP, OPNsense i config gateway). |
 | **Integració i revisió creuada E2/E3** | E2, E3 | Joan / Mariam | 30/11/2026 | **30/11/2026** | **Completat** | Revisió d'estil, coherència de maquinari, sincronització de dades i maquetació PDF. |
-| **LLIURAMENT OFICIAL E2 i E3** | Fita 2/3 | Joan / Mariam | **04/12/2026** | *Data Límit* | Pendent | **Lliurament al campus virtual i defensa davant tribunal.** |
+| **LLIURAMENT OFICIAL E2 i E3** | Fita 2/3 | Joan / Mariam | **04/12/2026** | *Data Límit* | Pendent | **Lliurament al campus virtual (PDF + git push). Defensa davant el tribunal: 14/12/2026.** |
 
 ### 4.3. Càrrega de Treball Equilibrada (50% Joan · 50% Mariam)
 
-Com queda verificat al [diari_treball.md](diari_treball/diari_treball.md) i al registre de commits de Git, la dedicació lectiva de les 11 sessions d'aula del primer trimestre és absolutament simètrica:
+Com queda verificat al [diari_treball.md](diari_treball/diari_treball.md) i al registre de commits de Git, la dedicació lectiva de les 11 sessions d'aula de la primera avaluació és:
 
 - **Hores lectives presencials d'aula (S1 a S11):** **66 hores** Joan Garcia + **66 hores** Mariam Solano = **132 hores d'equip**.
 - **Proporció exacta de treball:** **50,0% / 50,0%**, garantint que ambdós membres dominen tant l'arquitectura com la implementació pràctica.
@@ -718,17 +718,17 @@ Com queda verificat al [diari_treball.md](diari_treball/diari_treball.md) i al r
 
 Aquest cronograma integra el **calendari escolar oficial de l'Institut Mollerussa (Curs 2026-2027)**, respectant escrupolosament els festius nacionals, períodes de vacances (Nadal i Setmana Santa), jornades de lliure disposició de centre i les dates d'avaluació oficials:
 
-<div class="svg-container"><svg viewBox="0 0 775 430" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#fff; border:1px solid #d0d7de; border-radius:6px;"><rect x="0" y="0" width="775" height="28" fill="#f6f8fa"/><text x="10" y="18" font-size="9.5" font-weight="700" fill="#0f2744">Cronograma Global (Curs 2026–2027)</text><line x1="265.0" y1="28" x2="265.0" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="267.0" y="22" font-size="8.5" fill="#57606a">Set</text><line x1="298.7" y1="28" x2="298.7" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="300.7" y="22" font-size="8.5" fill="#57606a">Oct</text><line x1="360.0" y1="28" x2="360.0" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="362.0" y="22" font-size="8.5" fill="#57606a">Nov</text><line x1="419.4" y1="28" x2="419.4" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="421.4" y="22" font-size="8.5" fill="#57606a">Des</text><line x1="480.8" y1="28" x2="480.8" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="482.8" y="22" font-size="8.5" fill="#57606a">Gen</text><line x1="542.2" y1="28" x2="542.2" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="544.2" y="22" font-size="8.5" fill="#57606a">Feb</text><line x1="597.6" y1="28" x2="597.6" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="599.6" y="22" font-size="8.5" fill="#57606a">Mar</text><line x1="659.0" y1="28" x2="659.0" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="661.0" y="22" font-size="8.5" fill="#57606a">Abr</text><line x1="718.4" y1="28" x2="718.4" y2="405" stroke="#eaeef2" stroke-width="1"/><text x="720.4" y="22" font-size="8.5" fill="#57606a">Mai</text><rect x="0" y="28" width="775" height="20" fill="#f0f4f8"/><text x="8" y="42" font-size="9" font-weight="700" fill="#0f2744">Fites Oficials</text><line x1="0" y1="68" x2="775" y2="68" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="61.5" font-size="8.5" fill="#24292f">E0 Constitució (5%) + E1 Necessitats (15%)</text><rect x="265.0" y="52" width="41.6" height="12" rx="3" fill="#1a7f37"/><line x1="0" y1="88" x2="775" y2="88" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="81.5" font-size="8.5" fill="#24292f">Lliurament Oficial E2 + E3 (35%)</text><polygon points="425.4,72 431.4,78 425.4,84 419.4,78" fill="#8250df"/><line x1="0" y1="108" x2="775" y2="108" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="101.5" font-size="8.5" fill="#24292f">1a Entrega Execució E4a / E5a (20%)</text><polygon points="597.6,92 603.6,98 597.6,104 591.6,98" fill="#8250df"/><line x1="0" y1="128" x2="775" y2="128" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="121.5" font-size="8.5" fill="#24292f">Lliurament Final E4b / E5b / E6 (40%)</text><polygon points="716.4,112 722.4,118 716.4,124 710.4,118" fill="#8250df"/><line x1="0" y1="148" x2="775" y2="148" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="141.5" font-size="8.5" fill="#24292f">Defenses Finals i Demostració (Maig)</text><rect x="722.4" y="132" width="29.7" height="12" rx="3" fill="#cf222e"/><rect x="0" y="148" width="775" height="20" fill="#f0f4f8"/><text x="8" y="162" font-size="9" font-weight="700" fill="#0f2744">1r Trimestre: Disseny</text><line x1="0" y1="188" x2="775" y2="188" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="181.5" font-size="8.5" fill="#24292f">S1-S4: E0, E1 i Defensa Oral</text><rect x="265.0" y="172" width="41.6" height="12" rx="3" fill="#1a7f37"/><line x1="0" y1="208" x2="775" y2="208" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="201.5" font-size="8.5" fill="#24292f">S5-S9: POCs, VMs, MariaDB, LDAP, PRD</text><rect x="334.3" y="192" width="55.4" height="12" rx="3" fill="#1a7f37"/><line x1="0" y1="228" x2="775" y2="228" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="221.5" font-size="8.5" fill="#24292f">S10-S11: Maquinari, FD06, Revisió i PDF</text><rect x="403.6" y="212" width="13.9" height="12" rx="3" fill="#1a7f37"/><rect x="0" y="228" width="775" height="20" fill="#f0f4f8"/><text x="8" y="242" font-size="9" font-weight="700" fill="#0f2744">2n Trimestre: Base</text><line x1="0" y1="268" x2="775" y2="268" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="261.5" font-size="8.5" fill="#24292f">S12: Desplegament VMs VirtualBox</text><rect x="445.2" y="252" width="8.0" height="12" rx="3" fill="#0969da"/><line x1="0" y1="288" x2="775" y2="288" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="281.5" font-size="8.5" fill="#24292f">Vacances Nadal (21/12 - 06/01)</text><rect x="459.0" y="272" width="31.7" height="12" rx="3" fill="#afb8c1"/><line x1="0" y1="308" x2="775" y2="308" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="301.5" font-size="8.5" fill="#24292f">S13-S15: Docker, OPNsense i Proxy WAF</text><rect x="500.6" y="292" width="27.7" height="12" rx="3" fill="#0969da"/><line x1="0" y1="328" x2="775" y2="328" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="321.5" font-size="8.5" fill="#24292f">S16-S18: Backups, WireGuard, MQTT i RTO</text><rect x="542.2" y="312" width="41.6" height="12" rx="3" fill="#0969da"/><rect x="0" y="328" width="775" height="20" fill="#f0f4f8"/><text x="8" y="342" font-size="9" font-weight="700" fill="#0f2744">3r Trimestre: Camp</text><line x1="0" y1="368" x2="775" y2="368" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="361.5" font-size="8.5" fill="#24292f">S19-S21: E4a/E5a, IoT RS485 i Edge</text><rect x="597.6" y="352" width="27.7" height="12" rx="3" fill="#0969da"/><line x1="0" y1="388" x2="775" y2="388" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="381.5" font-size="8.5" fill="#24292f">Vacances Setmana Santa (22/03 - 29/03)</text><rect x="639.2" y="372" width="13.9" height="12" rx="3" fill="#afb8c1"/><line x1="0" y1="408" x2="775" y2="408" stroke="#f6f8fa" stroke-width="1"/><text x="12" y="401.5" font-size="8.5" fill="#24292f">S22-S25: Granja 2, Estrès, E6 i Assaig</text><rect x="666.9" y="392" width="41.6" height="12" rx="3" fill="#0969da"/><rect x="12" y="414" width="10" height="8" rx="2" fill="#1a7f37"/><text x="26" y="422" font-size="8" fill="#57606a">Completat</text><rect x="107" y="414" width="10" height="8" rx="2" fill="#0969da"/><text x="121" y="422" font-size="8" fill="#57606a">Planificat</text><rect x="202" y="414" width="10" height="8" rx="2" fill="#8250df"/><text x="216" y="422" font-size="8" fill="#57606a">Fita oficial</text><rect x="297" y="414" width="10" height="8" rx="2" fill="#afb8c1"/><text x="311" y="422" font-size="8" fill="#57606a">Vacances</text><rect x="392" y="414" width="10" height="8" rx="2" fill="#cf222e"/><text x="406" y="422" font-size="8" fill="#57606a">Defenses</text></svg></div>
+![Diagrama de Gantt Diari Complet](diagrames/gantt_diari.png)
 
 ### 5.2. Mapeig de Sessions Lectives i Còmput Horari (Institut Mollerussa)
 
 El crèdit de síntesi / mòdul M12 compta amb **198 hores per alumne** (396 hores combinades d'equip). Segons el calendari lectiu dels dilluns a l'aula (blocs de 6 hores), la distribució és exacta:
 
-| Trimestre | Sessions Lectives (Dilluns de 6h) | Hores d'Aula (Joan / Mariam) | Festius / No Lectius en Dilluns | Fita d'Avaluació Oficial |
+| Avaluació | Sessions Lectives (Dilluns de 6h) | Hores d'Aula (Joan / Mariam) | Festius / No Lectius en Dilluns | Fita d'Avaluació Oficial |
 | :---: | :--- | :---: | :--- | :--- |
-| **1r Trimestre** | **11 sessions** (S1 a S11: 14/09 a 30/11) | 66 h / 66 h (132 h) | 12/10 (El Pilar) | **04/12/2026: E2 (20%) i E3 (15%)** (Final 1a avaluació: 27/11) |
-| **2n Trimestre** | **7 sessions** (S12 a S18: 14/12 a 22/02) | 42 h / 42 h (84 h) | 07/12 (Pont), 21/12-06/01 (Nadal), 08/02 (Carnaval) | **01/03/2027: E4a i E5a (20%)** (Final 2a avaluació: 26/02) |
-| **3r Trimestre** | **7 sessions** (S19 a S25: 01/03 a 26/04) | 42 h / 42 h (84 h) | 22/03-29/03 (Setmana Santa), 30/04 (Lliure disp.) | **30/04/2027: E4b, E5b, E6 (40%)** + Defenses Maig (Final 3a aval: 20/05) |
+| **1a Avaluació** | **11 sessions** (S1 a S11: 14/09 a 30/11) | 66 h / 66 h (132 h) | 12/10 (El Pilar) | **Lliurament 04/12/2026 i defensa 14/12/2026: E2 (20%) i E3 (15%)** (Final 1a avaluació: 27/11) |
+| **2a Avaluació** | **7 sessions** (S12 a S18: 14/12 a 22/02) | 42 h / 42 h (84 h) | 07/12 (Pont), 21/12-06/01 (Nadal), 08/02 (Carnaval) | **01/03/2027: E4a i E5a (20%)** (Final 2a avaluació: 26/02) |
+| **3a Avaluació** | **7 sessions** (S19 a S25: 01/03 a 26/04) | 42 h / 42 h (84 h) | 22/03-29/03 (Setmana Santa), 30/04 (Lliure disp.) | **30/04/2027: E4b, E5b, E6 (40%)** + Defenses Maig (Final 3a aval: 20/05) |
 | **Subtotals Aula** | **25 sessions presencials de dilluns** | **150 h / 150 h (300 h)** | **6 dilluns festius / vacances** | |
 | **Treball Autònom** | Documentació, proves de laboratori i memòria | **48 h / 48 h (96 h)** | Dedicació d'enginyeria autònoma | Preparació de defenses orals i assajos |
 | **TOTALS M12** | **Càrrega lectiva oficial del mòdul** | **198 h / 198 h** | **TOTAL: 396 hores d'equip** | **100% del Projecte Completat** |
@@ -744,10 +744,11 @@ El crèdit de síntesi / mòdul M12 compta amb **198 hores per alumne** (396 hor
 
 ### 5.4. Fites Properes d'Execució
 
-1. **Lliurament i Defensa E2 i E3 (4 de desembre de 2026 — Pes: 35%):** Memòries en PDF i defensa conjunta oral.
-2. **Fita E4a / E5a (1 de març de 2027 — Pes: 20%):** Primera entrega de seguiment i execució amb la infraestructura base funcionant (OPNsense, Docker, MariaDB i LDAP operatius).
-3. **Lliurament Final Oficial E4b / E5b / E6 (30 d'abril de 2027 — Pes: 40%):** Tot el sistema executat, integració IoT completa, prova de la variació presencial del professor i memòria final.
-4. **Defensa Oral Final amb Demostració en Directe (Maig 2027 — E7):** Demostració funcional de tot l'entorn de laboratori virtual davant del tribunal d'avaluació abans de les juntes del 20 de maig.
+1. **Lliurament E2 i E3 (4 de desembre de 2026):** memòries en PDF al campus virtual.
+2. **Defensa conjunta oral E2 i E3 (14 de desembre de 2026 — Pes: 35%).**
+3. **Fita E4a / E5a (1 de març de 2027 — Pes: 20%):** Primera entrega de seguiment i execució amb la infraestructura base funcionant (OPNsense, Docker, MariaDB i LDAP operatius).
+4. **Lliurament Final Oficial E4b / E5b / E6 (30 d'abril de 2027 — Pes: 40%):** Tot el sistema executat, integració IoT completa, prova de la variació presencial del professor i memòria final.
+5. **Defensa Oral Final amb Demostració en Directe (Maig 2027 — E7):** Demostració funcional de tot l'entorn de laboratori virtual davant del tribunal d'avaluació abans de les juntes del 20 de maig.
 
 ---
 
@@ -823,11 +824,11 @@ El projecte manté un registre documental i de codi unificat al repositori Git:
 
 ---
 
-<div style="page-break-before: always;"></div>
+
 
 # PART III: ANNEXOS FINALS (DIARI DE TREBALL, ÚS D'IA I BIBLIOGRAFIA)
 
-## Annex 1. Resum del Diari de Treball — 1r Trimestre (Sessions S1 a S11)
+## Annex 1. Resum del Diari de Treball — 1a Avaluació (Sessions S1 a S11)
 
 Registre oficial de les hores lectives presencials a l'aula de l'Institut Mollerussa ([diari_treball.md](diari_treball/diari_treball.md)):
 
