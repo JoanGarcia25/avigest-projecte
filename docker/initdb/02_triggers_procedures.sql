@@ -15,20 +15,32 @@ DELIMITER //
 -- Permet a les sessions de consulta i aplicació fixar el context de tenant.
 -- -----------------------------------------------------------------------------
 DROP PROCEDURE IF EXISTS sp_set_tenant//
-CREATE PROCEDURE sp_set_tenant(
+CREATE DEFINER='avigest_admin'@'%' PROCEDURE sp_set_tenant(
     IN p_id_client INT,
-    IN p_id_granja INT
+    IN p_id_granja INT,
+    IN p_usuari VARCHAR(100),
+    IN p_ip VARCHAR(45)
 )
+SQL SECURITY DEFINER
 BEGIN
-    SET @app_current_tenant_id = p_id_client;
-    SET @app_current_granja_id = p_id_granja;
+    INSERT INTO sessio_tenant (conn_id, id_client, id_granja, usuari_portal, ip_origen, data_hora)
+    VALUES (CONNECTION_ID(), p_id_client, p_id_granja, p_usuari, p_ip, NOW())
+    ON DUPLICATE KEY UPDATE
+        id_client = VALUES(id_client),
+        id_granja = VALUES(id_granja),
+        usuari_portal = VALUES(usuari_portal),
+        ip_origen = VALUES(ip_origen),
+        data_hora = NOW();
+
+    INSERT INTO auditoria_accessos (usuari, ip_origen, id_client, id_granja, accio)
+    VALUES (COALESCE(p_usuari, CURRENT_USER()), p_ip, p_id_client, p_id_granja, 'SET_TENANT');
 END//
 
 DROP PROCEDURE IF EXISTS sp_reset_tenant//
-CREATE PROCEDURE sp_reset_tenant()
+CREATE DEFINER='avigest_admin'@'%' PROCEDURE sp_reset_tenant()
+SQL SECURITY DEFINER
 BEGIN
-    SET @app_current_tenant_id = NULL;
-    SET @app_current_granja_id = NULL;
+    DELETE FROM sessio_tenant WHERE conn_id = CONNECTION_ID();
 END//
 
 -- -----------------------------------------------------------------------------
@@ -49,11 +61,37 @@ BEGIN
     DECLARE v_estat_vent VARCHAR(5) DEFAULT 'OFF';
     DECLARE v_estat_cal VARCHAR(5) DEFAULT 'OFF';
 
-    -- Obtenir tipus i llindars del sensor
+    DECLARE v_edat_lot INT DEFAULT NULL;
+    DECLARE v_regla_min DECIMAL(8,2) DEFAULT NULL;
+    DECLARE v_regla_max DECIMAL(8,2) DEFAULT NULL;
+
+    -- Obtenir tipus i llindars per defecte del sensor
     SELECT tipus_sensor, id_nau, llindar_minim, llindar_maxim
     INTO v_tipus_sensor, v_id_nau, v_llindar_min, v_llindar_max
     FROM sensors
     WHERE id_sensor = NEW.id_sensor;
+
+    -- Comprovar si hi ha un lot actiu a la nau i obtenir llindar dinàmic per edat
+    SELECT DATEDIFF(CURDATE(), data_inici) INTO v_edat_lot
+    FROM lots_crianca
+    WHERE id_nau = v_id_nau AND estat = 'actiu'
+    ORDER BY data_inici DESC
+    LIMIT 1;
+
+    IF v_edat_lot IS NOT NULL THEN
+        SELECT llindar_minim, llindar_maxim INTO v_regla_min, v_regla_max
+        FROM regles_llindar
+        WHERE tipus_sensor = v_tipus_sensor
+          AND v_edat_lot BETWEEN dia_inici AND dia_fi
+        LIMIT 1;
+
+        IF v_regla_min IS NOT NULL THEN
+            SET v_llindar_min = v_regla_min;
+        END IF;
+        IF v_regla_max IS NOT NULL THEN
+            SET v_llindar_max = v_regla_max;
+        END IF;
+    END IF;
 
     -- =========================================================================
     -- CAS A: Sensor de TEMPERATURA (Termòstat automàtic R5)

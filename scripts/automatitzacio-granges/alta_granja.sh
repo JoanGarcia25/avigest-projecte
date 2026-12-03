@@ -49,7 +49,7 @@ mostrar_ajuda() {
     echo "  -s <naus>     Nombre de naus (per defecte: 2)"
     echo "  -u <gestor>   Nom d'usuari del gestor"
     echo "  -r <xarxa>    Rang LAN de la granja (per defecte: 10.1.2.0/24)"
-    echo "  -i <ip>       IP WireGuard (si es buida: 10.0.100.<10+id_granja>)"
+    echo "  -i <ip>       IP WireGuard (si es buida: 10.0.100.<10+(id-1)*10>)"
     echo "  -h            Ajuda"
 }
 
@@ -153,7 +153,7 @@ if [[ -z "${NOVA_GRANJA_ID}" || ! "${NOVA_GRANJA_ID}" =~ ^[0-9]+$ ]]; then
 fi
 
 if [[ -z "${VPN_IP_ASSIGNADA}" ]]; then
-    VPN_OCTET=$((10 + NOVA_GRANJA_ID))
+    VPN_OCTET=$((10 + (NOVA_GRANJA_ID - 1) * 10))
     if (( VPN_OCTET > 254 )); then
         log_err "No hi ha octet VPN lliure per a la granja ${NOVA_GRANJA_ID}."
         exit 1

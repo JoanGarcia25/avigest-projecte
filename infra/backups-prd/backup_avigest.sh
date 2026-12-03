@@ -27,16 +27,18 @@ ARCHIVE_NAME="backup_avigest_${TIMESTAMP}.tar.gz"
 RETENTION_DAYS=30
 
 # Dades de connexió cap a srv-serveis (MariaDB 10.11)
-SRV_SERVEIS_HOST="10.0.20.10"
-DB_PORT="3306"
-DB_NAME="avigest_db"
-DB_USER="avigest_backup"
-DB_PASS="${DB_PASS:-backup_secret_pass_2026}"
+# Les credencials s'han de definir a /root/.my.cnf (chmod 600) o via variables d'entorn.
+SRV_SERVEIS_HOST="${SRV_SERVEIS_HOST:-10.0.20.10}"
+DB_PORT="${DB_PORT:-3306}"
+DB_NAME="${DB_NAME:-avigest_db}"
+DB_USER="${DB_USER:-avigest_backup}"
+DB_PASS="${DB_PASS:-}"
 
-LDAP_PORT="389"
-LDAP_BASE="dc=avigest,dc=cat"
-LDAP_BIND_DN="cn=admin,dc=avigest,dc=cat"
-LDAP_PASS="admin_ldap_pass_2026"
+LDAP_PORT="${LDAP_PORT:-389}"
+LDAP_BASE="${LDAP_BASE:-dc=avigest,dc=cat}"
+LDAP_BIND_DN="${LDAP_BIND_DN:-cn=admin,dc=avigest,dc=cat}"
+LDAP_PASS="${LDAP_PASS:?Cal definir LDAP_PASS al entorn}"
+OPNSENSE_HOST="${OPNSENSE_HOST:-10.0.20.1}"
 
 mkdir -p "${BACKUP_LOCAL_DIR}" "${TEMP_DIR}"
 if [[ -d "${EXTERNAL_DISK_MOUNT}" ]]; then
@@ -57,13 +59,20 @@ log "======================================================================"
 log "[1/5] Realitzant buidatge de la base de dades MariaDB 10.11..."
 
 if command -v mariadb-dump &>/dev/null; then
-    mariadb-dump -h "${SRV_SERVEIS_HOST}" -P "${DB_PORT}" -u "${DB_USER}" -p"${DB_PASS}" \
+    mariadb-dump -h "${SRV_SERVEIS_HOST}" -P "${DB_PORT}" -u "${DB_USER}" ${DB_PASS:+-p"${DB_PASS}"} \
         --single-transaction --quick --routines --triggers --events "${DB_NAME}" > "${TEMP_DIR}/avigest_db.sql"
 elif command -v mysqldump &>/dev/null; then
-    mysqldump -h "${SRV_SERVEIS_HOST}" -P "${DB_PORT}" -u "${DB_USER}" -p"${DB_PASS}" \
+    mysqldump -h "${SRV_SERVEIS_HOST}" -P "${DB_PORT}" -u "${DB_USER}" ${DB_PASS:+-p"${DB_PASS}"} \
         --single-transaction --quick --routines --triggers --events "${DB_NAME}" > "${TEMP_DIR}/avigest_db.sql"
 else
-    docker exec avigest_mariadb mariadb-dump -u avigest_app -pavigest_secret_2026 --single-transaction --routines --triggers avigest_db > "${TEMP_DIR}/avigest_db.sql"
+    docker exec avigest_mariadb mariadb-dump -u "${DB_USER}" ${DB_PASS:+-p"${DB_PASS}"} --single-transaction --routines --triggers "${DB_NAME}" > "${TEMP_DIR}/avigest_db.sql"
+fi
+
+# Còpia de configuració d'OPNsense (config.xml) si és accessible via SSH
+if scp -q -o ConnectTimeout=5 "root@${OPNSENSE_HOST}:/conf/config.xml" "${TEMP_DIR}/opnsense_config.xml" 2>/dev/null; then
+    log "  -> Configuració d'OPNsense (config.xml) exportada correctament."
+else
+    log "  -> [AVÍS] No s'ha pogut exportar config.xml d'OPNsense (entorn de laboratori o clau SSH no configurada)."
 fi
 
 if [[ -s "${TEMP_DIR}/avigest_db.sql" ]]; then

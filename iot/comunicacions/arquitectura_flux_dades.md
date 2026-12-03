@@ -66,3 +66,30 @@ flowchart TD
 
 ### Pas 6: `dmz-web` (Accés client)
 * El client (`pc-client`) consulta el portal web passant pel tallafocs i el proxy invers Nginx de la DMZ (`10.0.10.10`).
+
+---
+
+## Especificació Unificada IoT (Bloc 3)
+
+### 1. Rol de l'ESP32 i Bus RS485 intra-nau
+- **Rol de l'ESP32:** Actua com a **gateway de nau** (1 per nau): llegeix els sensors i comanda els actuadors de la nau mitjançant **bus RS485 (Modbus RTU, 9600 bps, màx. 1.200 m, resistències de terminació de 120 Ω als extrems)** i publica les lectures al broker Mosquitto del gateway de granja (`granjaX-srv`) via **Ethernet/WiFi (MQTT)**.
+- **Adreçament Modbus:** Mestre (ESP32), Esclaus 1..N (sondes T/HR, CO₂, NH₃, comptadors aigua/pinso, mòdul de relés per a ventiladors/calefactors/alarma).
+
+### 2. Justificació numèrica de LoRaWAN per als silos
+- **Distància:** Els silos exteriors se situen entre 30 m i 300 m de les naus; tirar cable RS485 soterrat implica obra civil (> 300–600 € per rasa).
+- **Consum i autonomia:** Un node LoRaWAN (classe A) enviant cada 15 minuts consumeix ~10–15 µA en repòs, permetent > 2 anys d'autonomia amb bateria.
+- **Duty cycle (EU868):** Límit legal de l'1% (36 s/hora). Amb 4 missatges/hora de ~20 bytes (SF7, ~50 ms/paquet), l'ocupació és del 0,005%.
+
+### 3. Sensors i actuadors addicionals (RD 692/2010)
+- **Amoníac (NH₃):** Límit legal màxim **20 ppm** (RD 692/2010).
+- **CO₂:** Límit legal màxim **3.000 ppm** (RD 692/2010).
+- **Estació exterior** (temperatura/humitat ambient) i **detector de tall elèctric** (contacte sec al quadre principal).
+- **Actuadors físics:** Ventiladors, calefactors, dosificadors i alarma sonora/llum.
+
+### 4. Dimensionament del Gateway de Granja (`granjaX-srv`, 4 GB RAM)
+- Mosquitto (~30 MB) + ChirpStack (~250 MB) + Buffer *store-and-forward* SQLite/Python (~80 MB) + WireGuard (~20 MB) + SO Ubuntu Server (~400 MB) = **~780 MB en ús**, deixant > 3 GB lliures.
+- `[VERIFICAR-HUMÀ: confirmar CPU i grau IP exactes a la fitxa tècnica oficial d'Advantech UNO-2271G]`
+
+### 5. Sincronització de llindars i temps de reacció (`< 2 s`)
+- Quan s'actualitzen `regles_llindar` a la seu, el servei central publica un missatge **MQTT retingut (QoS 1)** al tòpic `avigest/<id_granja>/config/llindars`. Si la granja està desconnectada, opera de manera autònoma amb la darrera còpia local desada al gateway.
+- El temps de reacció **`< 2 s`** correspon al temps des que el gateway rep la lectura MQTT fins que envia l'ordre d'actuació (el mostreig de temperatura és cada **30 s**, adequat donada la inèrcia tèrmica d'una nau avícola).

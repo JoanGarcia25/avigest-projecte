@@ -214,6 +214,48 @@ CREATE TABLE auditoria_canvis (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -----------------------------------------------------------------------------
+-- 12. Taula SESSIO_TENANT (Aïllament multitenant segur per CONNECTION_ID)
+-- Mitigació contra manipulació de variables de sessió (@app_current_tenant_id).
+-- Només el compte del portal (avigest_portal) pot fixar el tenant via sp_set_tenant.
+-- -----------------------------------------------------------------------------
+CREATE TABLE sessio_tenant (
+    conn_id BIGINT PRIMARY KEY,
+    id_client INT NULL,
+    id_granja INT NULL,
+    usuari_portal VARCHAR(100) NULL,
+    ip_origen VARCHAR(45) NULL,
+    data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------------------------------
+-- 13. Taula REGLES_LLINDAR (Llindars dinàmics per edat del lot - RD 692/2010)
+-- -----------------------------------------------------------------------------
+CREATE TABLE regles_llindar (
+    id_regla INT AUTO_INCREMENT PRIMARY KEY,
+    tipus_sensor VARCHAR(30) NOT NULL,
+    dia_inici INT NOT NULL,
+    dia_fi INT NOT NULL,
+    llindar_minim DECIMAL(8,2) NOT NULL,
+    llindar_maxim DECIMAL(8,2) NOT NULL,
+    unitat VARCHAR(20) NOT NULL,
+    descripcio VARCHAR(255) NULL,
+    CONSTRAINT chk_dies_llindar CHECK (dia_inici >= 0 AND dia_fi >= dia_inici)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------------------------------
+-- 14. Taula AUDITORIA_ACCESSOS (Registre d'accessos al portal i canvis de tenant)
+-- -----------------------------------------------------------------------------
+CREATE TABLE auditoria_accessos (
+    id_acces BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuari VARCHAR(100) NOT NULL,
+    ip_origen VARCHAR(45) NULL,
+    id_client INT NULL,
+    id_granja INT NULL,
+    accio VARCHAR(50) NOT NULL,
+    data_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------------------------------
 -- Índexs de rendiment per a consultes analítiques i sèries temporals
 -- -----------------------------------------------------------------------------
 CREATE INDEX idx_granges_client ON granges(id_client);

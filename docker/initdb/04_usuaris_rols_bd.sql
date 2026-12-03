@@ -12,14 +12,34 @@
 USE avigest_db;
 
 -- -----------------------------------------------------------------------------
--- 1. USUARI DE L'APLICACIÓ CENTRAL I PORTAL WEB (avigest_app)
--- Gestió global de la plataforma AviGest des de srv-serveis i dmz-web.
+-- 1. USUARI D'ADMINISTRACIÓ DE PLATAFORMA (avigest_admin)
+-- Només per a tasques d'administració i migracions; DEFINER de vistes i SPs.
 -- -----------------------------------------------------------------------------
-CREATE USER IF NOT EXISTS 'avigest_app'@'%' IDENTIFIED BY 'avigest_secret_2026';
-CREATE USER IF NOT EXISTS 'avigest_app'@'localhost' IDENTIFIED BY 'avigest_secret_2026';
+CREATE USER IF NOT EXISTS 'avigest_admin'@'%' IDENTIFIED BY '${MARIADB_ADMIN_PASSWORD}';
+CREATE USER IF NOT EXISTS 'avigest_admin'@'localhost' IDENTIFIED BY '${MARIADB_ADMIN_PASSWORD}';
 
-GRANT ALL PRIVILEGES ON avigest_db.* TO 'avigest_app'@'%';
-GRANT ALL PRIVILEGES ON avigest_db.* TO 'avigest_app'@'localhost';
+GRANT ALL PRIVILEGES ON avigest_db.* TO 'avigest_admin'@'%' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON avigest_db.* TO 'avigest_admin'@'localhost' WITH GRANT OPTION;
+
+-- -----------------------------------------------------------------------------
+-- 1b. USUARI DEL PORTAL WEB (avigest_portal) — Mínim privilegi
+-- Accedeix via vistes multitenant i pot fixar el context amb sp_set_tenant.
+-- -----------------------------------------------------------------------------
+CREATE USER IF NOT EXISTS 'avigest_portal'@'%' IDENTIFIED BY '${MARIADB_PORTAL_PASSWORD}';
+CREATE USER IF NOT EXISTS 'avigest_portal'@'localhost' IDENTIFIED BY '${MARIADB_PORTAL_PASSWORD}';
+
+GRANT EXECUTE ON PROCEDURE avigest_db.sp_set_tenant TO 'avigest_portal'@'%';
+GRANT EXECUTE ON PROCEDURE avigest_db.sp_reset_tenant TO 'avigest_portal'@'%';
+GRANT EXECUTE ON PROCEDURE avigest_db.sp_resoldre_alarma TO 'avigest_portal'@'%';
+GRANT SELECT, INSERT, UPDATE ON avigest_db.regles_llindar TO 'avigest_portal'@'%';
+GRANT SELECT, INSERT, UPDATE ON avigest_db.lots_crianca TO 'avigest_portal'@'%';
+
+-- -----------------------------------------------------------------------------
+-- 1c. USUARI DE CONSULTA (avigest_consulta) — Només lectura via vistes DEFINER
+-- NO pot executar sp_set_tenant ni modificar sessio_tenant ni llegir taules base.
+-- -----------------------------------------------------------------------------
+CREATE USER IF NOT EXISTS 'avigest_consulta'@'%' IDENTIFIED BY '${MARIADB_CONSULTA_PASSWORD}';
+CREATE USER IF NOT EXISTS 'avigest_consulta'@'localhost' IDENTIFIED BY '${MARIADB_CONSULTA_PASSWORD}';
 
 -- -----------------------------------------------------------------------------
 -- 2. USUARI DE TELEMETRIA IOT (avigest_iot)
@@ -120,13 +140,8 @@ SELECT p.* FROM pagaments p
 WHERE (@app_current_tenant_id IS NULL OR p.id_client = @app_current_tenant_id);
 
 -- -----------------------------------------------------------------------------
--- 5. USUARI DE CONSULTA MULTITENANT (avigest_consulta)
--- Utilitzat per veterinaris, tècnics i clients finals.
--- Només pot consultar les vistes aïllades i les vistes analítiques.
+-- 5. PERMISOS SOBRE VISTES MULTITENANT (avigest_consulta i avigest_portal)
 -- -----------------------------------------------------------------------------
-CREATE USER IF NOT EXISTS 'avigest_consulta'@'%' IDENTIFIED BY 'consulta_pass_2026';
-CREATE USER IF NOT EXISTS 'avigest_consulta'@'localhost' IDENTIFIED BY 'consulta_pass_2026';
-
 GRANT SELECT ON avigest_db.v_tenant_clients TO 'avigest_consulta'@'%';
 GRANT SELECT ON avigest_db.v_tenant_granges TO 'avigest_consulta'@'%';
 GRANT SELECT ON avigest_db.v_tenant_naus TO 'avigest_consulta'@'%';
@@ -138,7 +153,15 @@ GRANT SELECT ON avigest_db.v_tenant_registre_actuacions TO 'avigest_consulta'@'%
 GRANT SELECT ON avigest_db.v_tenant_alarmes_incidencies TO 'avigest_consulta'@'%';
 GRANT SELECT ON avigest_db.v_tenant_pagaments TO 'avigest_consulta'@'%';
 
-GRANT EXECUTE ON PROCEDURE avigest_db.sp_set_tenant TO 'avigest_consulta'@'%';
-GRANT EXECUTE ON PROCEDURE avigest_db.sp_reset_tenant TO 'avigest_consulta'@'%';
+GRANT SELECT ON avigest_db.v_tenant_clients TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_granges TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_naus TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_lots_crianca TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_sensors TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_actuadors TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_lectures_sensors TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_registre_actuacions TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_alarmes_incidencies TO 'avigest_portal'@'%';
+GRANT SELECT ON avigest_db.v_tenant_pagaments TO 'avigest_portal'@'%';
 
 FLUSH PRIVILEGES;

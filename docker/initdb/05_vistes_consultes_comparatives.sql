@@ -124,3 +124,9 @@ GRANT SELECT ON avigest_db.v_estat_silos_gra TO 'avigest_consulta'@'%';
 GRANT SELECT ON avigest_db.v_panell_executiu_global TO 'avigest_consulta'@'%';
 
 FLUSH PRIVILEGES;
+
+-- Vista d'auditoria d'accessos (Bloc 2.5)
+CREATE OR REPLACE VIEW v_auditoria_accessos AS
+SELECT id_acces, usuari, ip_origen, id_client, id_granja, accio, data_hora
+FROM auditoria_accessos
+ORDER BY data_hora DESC;

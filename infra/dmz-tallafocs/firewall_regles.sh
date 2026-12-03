@@ -122,19 +122,29 @@ iptables -A FORWARD -i "$DMZ_IF" -o "$LAN_IF" -j DROP
 
 # ------------------------------------------------------------------------------
 # 7. REGLES VPN (Granges) -> LAN
-# JUSTIFICACIÓ CRÍTICA: Els gateways de granja (granja1-srv) NO tenen permís
-# per connectar directament a la base de dades ni a LDAP. Únicament publiquen
-# les seves telemetries al Broker MQTT de la seu central (1883 / 8883).
+# Ordre d'avaluació: R-08 (ACCEPT MQTT 1883 dins WireGuard) s'avalua ABANS de R-09 (DROP).
+# Els gateways de granja publiquen telemetria al Broker MQTT (1883) xifrat per WireGuard.
 # ------------------------------------------------------------------------------
 echo "[6/6] Aplicant aïllament de tràfic VPN de granja cap a la LAN..."
 
-# Permès: Trànsit MQTT cap a srv-serveis
+# R-08: Trànsit MQTT (1883) cap a srv-serveis dins del túnel WireGuard
 iptables -A FORWARD -i "$VPN_IF" -o "$LAN_IF" -s "$VPN_NET" -d "$SRV_SERVEIS_IP" -p tcp --dport 1883 -m conntrack --ctstate NEW -j ACCEPT
-iptables -A FORWARD -i "$VPN_IF" -o "$LAN_IF" -s "$VPN_NET" -d "$SRV_SERVEIS_IP" -p tcp --dport 8883 -m conntrack --ctstate NEW -j ACCEPT
 
-# Bloqueig explícit i auditat de qualsevol altre trànsit de la granja cap a la LAN
+# R-09: Bloqueig explícit i auditat de qualsevol altre trànsit de la granja cap a la LAN
 iptables -A FORWARD -i "$VPN_IF" -o "$LAN_IF" -m limit --limit 3/min -j LOG --log-prefix "[AVIGEST-BLOCKED-VPN2LAN]: "
 iptables -A FORWARD -i "$VPN_IF" -o "$LAN_IF" -j DROP
+
+# ------------------------------------------------------------------------------
+# 8. REGLES DE SERVEIS ESSENCIALS (DNS, NTP) I GESTIÓ SSH
+# ------------------------------------------------------------------------------
+# DNS (53) i NTP (123) des de LAN/DMZ cap a l'exterior o fw-seu
+iptables -A FORWARD -i "$LAN_IF" -o "$WAN_IF" -p udp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
+iptables -A FORWARD -i "$LAN_IF" -o "$WAN_IF" -p tcp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
+iptables -A FORWARD -i "$LAN_IF" -o "$WAN_IF" -p udp --dport 123 -m conntrack --ctstate NEW -j ACCEPT
+
+# R-10: Gestió SSH (22) només des de l'estació d'administració autoritzada (pc-client / VLAN gestió)
+iptables -A INPUT -i "$WAN_IF" -s "10.0.2.2" -p tcp --dport 22 -m conntrack --ctstate NEW -j ACCEPT
+iptables -A FORWARD -i "$WAN_IF" -o "$LAN_IF" -s "10.0.2.2" -d "$LAN_NET" -p tcp --dport 22 -m conntrack --ctstate NEW -j ACCEPT
 
 echo "======================================================================"
 echo "  [OK] Regles de tallafocs aplicades i actives amb èxit.              "
